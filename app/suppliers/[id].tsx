@@ -21,7 +21,7 @@ export default function SupplierProfileScreen() {
 
   return (
     <ScrollView
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="pb-10"
     >
       <View className="items-center bg-card p-6">

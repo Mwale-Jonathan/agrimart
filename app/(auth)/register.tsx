@@ -40,7 +40,7 @@ export default function RegisterScreen() {
 
   return (
     <ScrollView
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="grow py-[60px]"
       keyboardShouldPersistTaps="handled"
     >

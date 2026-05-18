@@ -28,7 +28,7 @@ export default function PriceCompareScreen() {
 
   return (
     <ScrollView
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="p-4 pb-10"
     >
       <Text className="mb-4 text-[13px] text-muted-foreground">

@@ -58,7 +58,7 @@ export default function MapScreen() {
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="pb-8"
     >
       {/* Map placeholder */}
@@ -134,7 +134,7 @@ export default function MapScreen() {
                 {supplierProducts.slice(0, 4).map((p) => (
                   <View
                     key={p.id}
-                    className="rounded-md bg-background px-3 py-2"
+                    className="rounded-md bg-muted px-3 py-2"
                   >
                     <Text className="text-[13px] font-semibold text-foreground">
                       {p.name}

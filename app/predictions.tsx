@@ -4,7 +4,7 @@ import { View, Text, ScrollView } from "react-native";
 export default function PredictionsScreen() {
   return (
     <ScrollView
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="p-4 pb-10"
     >
       {/* Placeholder hero */}

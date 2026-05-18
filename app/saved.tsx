@@ -23,7 +23,7 @@ export default function SavedProductsScreen() {
 
   return (
     <ScrollView
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="p-4 pb-10"
     >
       <View className="flex-row flex-wrap gap-3">

@@ -1,10 +1,10 @@
-import React from "react";
-import { View, Text, ScrollView, Pressable, Alert } from "react-native";
-import { router } from "expo-router";
-import { AppContext } from "@/src/context/app-context";
 import { Colors } from "@/src/constants";
+import { AppContext } from "@/src/context/app-context";
 import { getInitials } from "@/src/lib/helpers";
 import { cn } from "@/src/lib/utils";
+import { router } from "expo-router";
+import React from "react";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 
 export default function SettingsScreen() {
   const { currentUser, switchRole, logout } = React.use(AppContext);
@@ -38,21 +38,23 @@ export default function SettingsScreen() {
           text: "OK",
           onPress: () => router.replace("/(tabs)/(home)"),
         },
-      ]
+      ],
     );
   };
 
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="pb-10"
     >
       {/* Profile Card */}
       <View className="m-4 items-center rounded-[20px] bg-card p-6 shadow-md">
         <View
           className="mb-3 size-[72px] items-center justify-center rounded-full"
-          style={{ backgroundColor: currentUser?.avatarColor || Colors.primary }}
+          style={{
+            backgroundColor: currentUser?.avatarColor || Colors.primary,
+          }}
         >
           <Text className="text-2xl font-extrabold text-primary-foreground">
             {getInitials(currentUser?.name || "U")}
@@ -73,13 +75,13 @@ export default function SettingsScreen() {
         <View
           className={cn(
             "mt-3 rounded-full px-4 py-1",
-            isFarmer ? "bg-primary/10" : "bg-secondary"
+            isFarmer ? "bg-primary/10" : "bg-secondary",
           )}
         >
           <Text
             className={cn(
               "text-[13px] font-bold",
-              isFarmer ? "text-primary" : "text-secondary-foreground"
+              isFarmer ? "text-primary" : "text-secondary-foreground",
             )}
           >
             {isFarmer ? "🧑‍🌾 Farmer / Supplier" : "🛒 Buyer / Consumer"}
@@ -114,7 +116,8 @@ export default function SettingsScreen() {
         <Text className="mb-2 ml-1 text-[13px] font-semibold uppercase tracking-[0.5px] text-muted-foreground">
           Account
         </Text>
-        <View className="mb-6 overflow-hidden rounded-[14px] bg-card">
+        {/* Added will-change-variable here as a preventive measure */}
+        <View className="will-change-variable mb-6 overflow-hidden rounded-[14px] bg-card border border-border">
           {[
             { icon: "👤", label: "Edit Profile", action: () => {} },
             { icon: "🔒", label: "Change Password", action: () => {} },
@@ -126,13 +129,11 @@ export default function SettingsScreen() {
               onPress={item.action}
               className={cn(
                 "flex-row items-center gap-3 px-4 py-4 active:bg-muted",
-                i < 3 && "border-b border-border"
+                i < 3 && "border-b border-border",
               )}
             >
               <Text className="text-xl">{item.icon}</Text>
-              <Text
-                className="flex-1 text-[15px] text-foreground"
-              >
+              <Text className="flex-1 text-[15px] text-foreground">
                 {item.label}
               </Text>
               <Text className="text-muted-foreground">→</Text>
@@ -144,7 +145,8 @@ export default function SettingsScreen() {
         <Text className="mb-2 ml-1 text-[13px] font-semibold uppercase tracking-[0.5px] text-muted-foreground">
           Quick Links
         </Text>
-        <View className="mb-6 overflow-hidden rounded-[14px] bg-card">
+        {/* FIX: Added 'will-change-variable' utility here */}
+        <View className="will-change-variable mb-6 overflow-hidden rounded-[14px] bg-card border border-border">
           {[
             {
               icon: "💾",
@@ -167,13 +169,11 @@ export default function SettingsScreen() {
               onPress={item.action}
               className={cn(
                 "flex-row items-center gap-3 px-4 py-4 active:bg-muted",
-                i < 2 && "border-b border-border"
+                i < 2 && "border-b border-border",
               )}
             >
               <Text className="text-xl">{item.icon}</Text>
-              <Text
-                className="flex-1 text-[15px] text-foreground"
-              >
+              <Text className="flex-1 text-[15px] text-foreground">
                 {item.label}
               </Text>
               <Text className="text-muted-foreground">→</Text>
@@ -184,7 +184,7 @@ export default function SettingsScreen() {
         {/* Logout */}
         <Pressable
           onPress={handleLogout}
-          className="items-center rounded-[10px] border border-destructive bg-card p-4 active:bg-destructive/10"
+          className="items-center rounded-[10px] border border-destructive bg-transparent p-4 active:bg-destructive/10"
         >
           <Text className="text-[15px] font-bold text-destructive">
             Log Out

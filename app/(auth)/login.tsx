@@ -36,7 +36,7 @@ export default function LoginScreen() {
 
   return (
     <ScrollView
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="grow"
       keyboardShouldPersistTaps="handled"
     >

@@ -44,7 +44,7 @@ export default function CreateProductScreen() {
 
   return (
     <ScrollView
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="p-4 pb-10"
       keyboardShouldPersistTaps="handled"
     >

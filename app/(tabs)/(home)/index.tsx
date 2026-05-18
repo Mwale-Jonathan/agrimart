@@ -19,7 +19,7 @@ export default function HomeScreen() {
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="pb-8"
     >
       {/* Welcome Hero */}

@@ -20,7 +20,7 @@ export default function FarmerDashboard() {
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
-      className="flex-1 bg-background"
+      className="flex-1 bg-muted"
       contentContainerClassName="pb-8"
     >
       {/* Stats */}

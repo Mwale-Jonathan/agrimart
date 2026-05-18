@@ -4,7 +4,7 @@ import { Link } from "expo-router";
 
 export default function NotFoundScreen() {
   return (
-    <View className="flex-1 items-center justify-center bg-background p-6">
+    <View className="flex-1 items-center justify-center bg-muted p-6">
       <Text className="mb-4 text-[64px]">🌾</Text>
       <Text className="text-2xl font-extrabold text-foreground">
         Page Not Found

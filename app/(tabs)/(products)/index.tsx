@@ -81,7 +81,7 @@ export default function ProductListScreen() {
   };
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-muted">
       {/* Search Bar */}
       <View className="px-4 py-3">
         <View className="flex-row items-center rounded-[10px] border border-border bg-card px-3">
