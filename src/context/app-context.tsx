@@ -5,7 +5,6 @@ import type {
   SavedProduct,
   UserRole,
   AvailabilityStatus,
-  ProductUnit,
 } from "@/src/types";
 import { DEMO_USERS, DEMO_PRODUCTS } from "@/src/data/mock-data";
 

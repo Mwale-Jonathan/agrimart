@@ -1,12 +1,12 @@
 import React from "react";
-import { View, Text, ScrollView, Pressable } from "react-native";
+import { View, Text, ScrollView } from "react-native";
 import { useLocalSearchParams, router } from "expo-router";
 import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
-import { formatPrice, formatDate, formatPhone, getInitials } from "@/src/lib/helpers";
+import { formatDate, formatPhone, getInitials } from "@/src/lib/helpers";
 import { ProductCard } from "@/src/components/product-card";
 import { ContactButtons } from "@/src/components/contact-buttons";
 import { EmptyState } from "@/src/components/empty-state";
+import { cn } from "@/src/lib/utils";
 
 export default function SupplierProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -20,36 +20,63 @@ export default function SupplierProfileScreen() {
   const supplierProducts = getProductsBySupplier(supplier.id).filter(p => p.availability !== "hidden");
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: Colors.background }} contentContainerStyle={{ paddingBottom: 40 }}>
-      <View style={{ alignItems: "center", padding: Spacing.xxl, backgroundColor: Colors.surface }}>
-        <View style={{ width: 80, height: 80, borderRadius: 40, backgroundColor: supplier.avatarColor, justifyContent: "center", alignItems: "center", marginBottom: Spacing.md }}>
-          <Text style={{ fontSize: FontSize.xxxl, fontWeight: "800", color: Colors.textInverse }}>{getInitials(supplier.name)}</Text>
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerClassName="pb-10"
+    >
+      <View className="items-center bg-card p-6">
+        <View
+          className="mb-3 size-20 items-center justify-center rounded-full"
+          style={{ backgroundColor: supplier.avatarColor }}
+        >
+          <Text className="text-[32px] font-extrabold text-primary-foreground">
+            {getInitials(supplier.name)}
+          </Text>
         </View>
-        <Text style={{ fontSize: FontSize.xxl, fontWeight: "800", color: Colors.text }}>{supplier.name}</Text>
-        <Text style={{ fontSize: FontSize.md, color: Colors.textSecondary, marginTop: Spacing.sm }}>📍 {supplier.location}, {supplier.province}</Text>
-        <Text selectable style={{ fontSize: FontSize.sm, color: Colors.textSecondary, marginTop: Spacing.sm }}>📞 {formatPhone(supplier.phone)}</Text>
-        <Text style={{ fontSize: FontSize.xs, color: Colors.textTertiary, marginTop: Spacing.sm }}>Joined {formatDate(supplier.joinedDate)}</Text>
-        <View style={{ marginTop: Spacing.xl, width: "100%" }}>
+        <Text className="text-2xl font-extrabold text-foreground">
+          {supplier.name}
+        </Text>
+        <Text className="mt-2 text-[15px] text-muted-foreground">
+          📍 {supplier.location}, {supplier.province}
+        </Text>
+        <Text selectable className="mt-2 text-[13px] text-muted-foreground">
+          📞 {formatPhone(supplier.phone)}
+        </Text>
+        <Text className="mt-2 text-[11px] text-muted-foreground">
+          Joined {formatDate(supplier.joinedDate)}
+        </Text>
+        <View className="mt-5 w-full">
           <ContactButtons phone={supplier.phone} />
         </View>
       </View>
 
-      <View style={{ flexDirection: "row", gap: Spacing.md, padding: Spacing.lg }}>
-        {[{ v: supplierProducts.length, l: "Products", c: Colors.primary }, { v: supplierProducts.filter(p => p.availability === "available").length, l: "Active", c: Colors.available }].map(s => (
-          <View key={s.l} style={{ flex: 1, backgroundColor: Colors.surface, borderRadius: BorderRadius.md, padding: Spacing.md, alignItems: "center" }}>
-            <Text style={{ fontSize: FontSize.xxl, fontWeight: "800", color: s.c }}>{s.v}</Text>
-            <Text style={{ fontSize: FontSize.xs, color: Colors.textSecondary }}>{s.l}</Text>
+      <View className="flex-row gap-3 p-4">
+        {[{ v: supplierProducts.length, l: "Products" }, { v: supplierProducts.filter(p => p.availability === "available").length, l: "Active" }].map((s) => (
+          <View key={s.l} className="flex-1 items-center rounded-[10px] bg-card p-3">
+            <Text
+              className={cn(
+                "text-2xl font-extrabold",
+                s.l === "Active" ? "text-primary" : "text-primary"
+              )}
+            >
+              {s.v}
+            </Text>
+            <Text className="text-[11px] text-muted-foreground">{s.l}</Text>
           </View>
         ))}
       </View>
 
-      <View style={{ paddingHorizontal: Spacing.lg }}>
-        <Text style={{ fontSize: FontSize.xl, fontWeight: "700", color: Colors.text, marginBottom: Spacing.md }}>Products</Text>
+      <View className="px-4">
+        <Text className="mb-3 text-xl font-bold text-foreground">Products</Text>
         {supplierProducts.length === 0 ? (
           <EmptyState icon="📦" title="No Products" message="No products listed yet." />
         ) : (
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: Spacing.md }}>
-            {supplierProducts.map(p => <View key={p.id} style={{ width: "48%" }}><ProductCard product={p} /></View>)}
+          <View className="flex-row flex-wrap gap-3">
+            {supplierProducts.map(p => (
+              <View key={p.id} className="w-[48%]">
+                <ProductCard product={p} />
+              </View>
+            ))}
           </View>
         )}
       </View>

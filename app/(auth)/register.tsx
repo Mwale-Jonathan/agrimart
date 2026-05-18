@@ -9,8 +9,9 @@ import {
 } from "react-native";
 import { Link, router } from "expo-router";
 import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
+import { Colors } from "@/src/constants";
 import type { UserRole } from "@/src/types";
+import { cn } from "@/src/lib/utils";
 
 export default function RegisterScreen() {
   const { register } = React.use(AppContext);
@@ -39,71 +40,46 @@ export default function RegisterScreen() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: Colors.background }}
-      contentContainerStyle={{ flexGrow: 1, paddingVertical: 60 }}
+      className="flex-1 bg-background"
+      contentContainerClassName="grow py-[60px]"
       keyboardShouldPersistTaps="handled"
     >
-      <View style={{ paddingHorizontal: Spacing.xxl }}>
+      <View className="px-6">
         {/* Header */}
-        <View style={{ alignItems: "center", marginBottom: 32 }}>
-          <Text
-            style={{
-              fontSize: FontSize.xxl,
-              fontWeight: "800",
-              color: Colors.text,
-            }}
-          >
+        <View className="mb-8 items-center">
+          <Text className="text-2xl font-extrabold text-foreground">
             Create Account
           </Text>
-          <Text
-            style={{
-              fontSize: FontSize.md,
-              color: Colors.textSecondary,
-              marginTop: Spacing.xs,
-            }}
-          >
+          <Text className="mt-1 text-[15px] text-muted-foreground">
             Join AgriMart today
           </Text>
         </View>
 
         {/* Role Selection */}
-        <View style={{ marginBottom: Spacing.xxl }}>
-          <Text
-            style={{
-              fontSize: FontSize.sm,
-              fontWeight: "600",
-              color: Colors.text,
-              marginBottom: Spacing.sm,
-            }}
-          >
+        <View className="mb-6">
+          <Text className="mb-2 text-[13px] font-semibold text-foreground">
             I am a...
           </Text>
-          <View style={{ flexDirection: "row", gap: Spacing.md }}>
+          <View className="flex-row gap-3">
             {(["consumer", "farmer"] as UserRole[]).map((r) => (
               <Pressable
                 key={r}
                 onPress={() => setRole(r)}
-                style={{
-                  flex: 1,
-                  alignItems: "center",
-                  paddingVertical: Spacing.lg,
-                  borderRadius: BorderRadius.md,
-                  borderCurve: "continuous",
-                  borderWidth: 2,
-                  borderColor: role === r ? Colors.primary : Colors.border,
-                  backgroundColor:
-                    role === r ? Colors.primaryFaint : Colors.surface,
-                }}
+                className={cn(
+                  "flex-1 items-center rounded-[10px] border-2 py-4",
+                  role === r
+                    ? "border-primary bg-primary/10"
+                    : "border-border bg-card"
+                )}
               >
-                <Text style={{ fontSize: 32, marginBottom: Spacing.sm }}>
+                <Text className="mb-2 text-[32px]">
                   {r === "farmer" ? "🧑‍🌾" : "🛒"}
                 </Text>
                 <Text
-                  style={{
-                    fontSize: FontSize.md,
-                    fontWeight: "600",
-                    color: role === r ? Colors.primary : Colors.text,
-                  }}
+                  className={cn(
+                    "text-[15px] font-semibold",
+                    role === r ? "text-primary" : "text-foreground"
+                  )}
                 >
                   {r === "farmer" ? "Farmer / Supplier" : "Buyer / Consumer"}
                 </Text>
@@ -113,7 +89,7 @@ export default function RegisterScreen() {
         </View>
 
         {/* Form fields */}
-        <View style={{ gap: Spacing.lg }}>
+        <View className="gap-4">
           {[
             {
               label: "Full Name",
@@ -153,14 +129,7 @@ export default function RegisterScreen() {
             },
           ].map((field) => (
             <View key={field.label}>
-              <Text
-                style={{
-                  fontSize: FontSize.sm,
-                  fontWeight: "600",
-                  color: Colors.text,
-                  marginBottom: Spacing.sm,
-                }}
-              >
+              <Text className="mb-2 text-[13px] font-semibold text-foreground">
                 {field.label}
               </Text>
               <TextInput
@@ -173,58 +142,27 @@ export default function RegisterScreen() {
                 autoCapitalize={
                   field.type === "email-address" ? "none" : "words"
                 }
-                style={{
-                  backgroundColor: Colors.surface,
-                  borderWidth: 1,
-                  borderColor: Colors.border,
-                  borderRadius: BorderRadius.md,
-                  borderCurve: "continuous",
-                  paddingHorizontal: Spacing.lg,
-                  paddingVertical: Spacing.md,
-                  fontSize: FontSize.md,
-                  color: Colors.text,
-                }}
+                className="rounded-[10px] border border-border bg-card px-4 py-3 text-[15px] text-foreground"
               />
             </View>
           ))}
 
           <Pressable
             onPress={handleRegister}
-            style={({ pressed }) => ({
-              backgroundColor: pressed ? Colors.primaryDark : Colors.primary,
-              borderRadius: BorderRadius.md,
-              borderCurve: "continuous",
-              paddingVertical: Spacing.lg,
-              alignItems: "center",
-              marginTop: Spacing.sm,
-            })}
+            className="mt-2 items-center rounded-[10px] bg-primary py-4 active:opacity-90"
           >
-            <Text
-              style={{
-                fontSize: FontSize.lg,
-                fontWeight: "700",
-                color: Colors.textInverse,
-              }}
-            >
+            <Text className="text-[17px] font-bold text-primary-foreground">
               Create Account
             </Text>
           </Pressable>
 
           <Link href="/(auth)/login" asChild>
             <Pressable
-              style={{
-                paddingVertical: Spacing.md,
-                alignItems: "center",
-              }}
+              className="items-center py-3"
             >
-              <Text
-                style={{
-                  fontSize: FontSize.md,
-                  color: Colors.textSecondary,
-                }}
-              >
+              <Text className="text-[15px] text-muted-foreground">
                 Already have an account?{" "}
-                <Text style={{ color: Colors.primary, fontWeight: "600" }}>
+                <Text className="font-semibold text-primary">
                   Log In
                 </Text>
               </Text>

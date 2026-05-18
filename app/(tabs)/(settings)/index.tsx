@@ -1,9 +1,10 @@
 import React from "react";
-import { View, Text, ScrollView, Pressable, Switch, Alert } from "react-native";
+import { View, Text, ScrollView, Pressable, Alert } from "react-native";
 import { router } from "expo-router";
 import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
+import { Colors } from "@/src/constants";
 import { getInitials } from "@/src/lib/helpers";
+import { cn } from "@/src/lib/utils";
 
 export default function SettingsScreen() {
   const { currentUser, switchRole, logout } = React.use(AppContext);
@@ -44,88 +45,42 @@ export default function SettingsScreen() {
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
-      style={{ flex: 1, backgroundColor: Colors.background }}
-      contentContainerStyle={{ paddingBottom: 40 }}
+      className="flex-1 bg-background"
+      contentContainerClassName="pb-10"
     >
       {/* Profile Card */}
-      <View
-        style={{
-          margin: Spacing.lg,
-          backgroundColor: Colors.surface,
-          borderRadius: BorderRadius.xl,
-          borderCurve: "continuous",
-          padding: Spacing.xxl,
-          alignItems: "center",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
-        }}
-      >
+      <View className="m-4 items-center rounded-[20px] bg-card p-6 shadow-md">
         <View
-          style={{
-            width: 72,
-            height: 72,
-            borderRadius: 36,
-            backgroundColor: currentUser?.avatarColor || Colors.primary,
-            justifyContent: "center",
-            alignItems: "center",
-            marginBottom: Spacing.md,
-          }}
+          className="mb-3 size-[72px] items-center justify-center rounded-full"
+          style={{ backgroundColor: currentUser?.avatarColor || Colors.primary }}
         >
-          <Text
-            style={{
-              fontSize: FontSize.xxl,
-              fontWeight: "800",
-              color: Colors.textInverse,
-            }}
-          >
+          <Text className="text-2xl font-extrabold text-primary-foreground">
             {getInitials(currentUser?.name || "U")}
           </Text>
         </View>
-        <Text
-          style={{
-            fontSize: FontSize.xl,
-            fontWeight: "700",
-            color: Colors.text,
-          }}
-        >
+        <Text className="text-xl font-bold text-foreground">
           {currentUser?.name}
         </Text>
-        <Text
-          style={{
-            fontSize: FontSize.sm,
-            color: Colors.textSecondary,
-            marginTop: 4,
-          }}
-        >
+        <Text className="mt-1 text-[13px] text-muted-foreground">
           {currentUser?.email}
         </Text>
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: Spacing.sm,
-            marginTop: Spacing.sm,
-          }}
-        >
-          <Text style={{ fontSize: 14 }}>📍</Text>
-          <Text style={{ fontSize: FontSize.sm, color: Colors.textSecondary }}>
+        <View className="mt-2 flex-row items-center gap-2">
+          <Text className="text-sm">📍</Text>
+          <Text className="text-[13px] text-muted-foreground">
             {currentUser?.location}, {currentUser?.province}
           </Text>
         </View>
         <View
-          style={{
-            marginTop: Spacing.md,
-            backgroundColor: isFarmer ? Colors.primaryFaint : Colors.infoLight,
-            paddingHorizontal: Spacing.lg,
-            paddingVertical: Spacing.xs,
-            borderRadius: BorderRadius.full,
-          }}
+          className={cn(
+            "mt-3 rounded-full px-4 py-1",
+            isFarmer ? "bg-primary/10" : "bg-secondary"
+          )}
         >
           <Text
-            style={{
-              fontSize: FontSize.sm,
-              fontWeight: "700",
-              color: isFarmer ? Colors.primary : Colors.info,
-            }}
+            className={cn(
+              "text-[13px] font-bold",
+              isFarmer ? "text-primary" : "text-secondary-foreground"
+            )}
           >
             {isFarmer ? "🧑‍🌾 Farmer / Supplier" : "🛒 Buyer / Consumer"}
           </Text>
@@ -133,84 +88,33 @@ export default function SettingsScreen() {
       </View>
 
       {/* Role Switcher */}
-      <View style={{ paddingHorizontal: Spacing.lg }}>
-        <Text
-          style={{
-            fontSize: FontSize.sm,
-            fontWeight: "600",
-            color: Colors.textSecondary,
-            textTransform: "uppercase",
-            letterSpacing: 0.5,
-            marginBottom: Spacing.sm,
-            marginLeft: Spacing.xs,
-          }}
-        >
+      <View className="px-4">
+        <Text className="mb-2 ml-1 text-[13px] font-semibold uppercase tracking-[0.5px] text-muted-foreground">
           Simulation
         </Text>
         <Pressable
           onPress={handleRoleSwitch}
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: Spacing.md,
-            padding: Spacing.lg,
-            backgroundColor: Colors.accentLight,
-            borderRadius: BorderRadius.md,
-            borderCurve: "continuous",
-            borderWidth: 1,
-            borderColor: Colors.accent,
-            marginBottom: Spacing.xxl,
-          }}
+          className="mb-6 flex-row items-center gap-3 rounded-[10px] border border-accent bg-accent/15 p-4 active:opacity-90"
         >
-          <Text style={{ fontSize: 28 }}>🔄</Text>
-          <View style={{ flex: 1 }}>
-            <Text
-              style={{
-                fontSize: FontSize.md,
-                fontWeight: "700",
-                color: Colors.text,
-              }}
-            >
+          <Text className="text-[28px]">🔄</Text>
+          <View className="flex-1">
+            <Text className="text-[15px] font-bold text-foreground">
               Switch to {isFarmer ? "Buyer" : "Farmer"} Mode
             </Text>
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                color: Colors.textSecondary,
-                marginTop: 2,
-              }}
-            >
+            <Text className="mt-0.5 text-[13px] text-muted-foreground">
               Currently: {isFarmer ? "Farmer/Supplier" : "Buyer/Consumer"}
             </Text>
           </View>
-          <Text style={{ color: Colors.accent, fontWeight: "600" }}>→</Text>
+          <Text className="font-semibold text-accent">→</Text>
         </Pressable>
       </View>
 
       {/* Settings List */}
-      <View style={{ paddingHorizontal: Spacing.lg }}>
-        <Text
-          style={{
-            fontSize: FontSize.sm,
-            fontWeight: "600",
-            color: Colors.textSecondary,
-            textTransform: "uppercase",
-            letterSpacing: 0.5,
-            marginBottom: Spacing.sm,
-            marginLeft: Spacing.xs,
-          }}
-        >
+      <View className="px-4">
+        <Text className="mb-2 ml-1 text-[13px] font-semibold uppercase tracking-[0.5px] text-muted-foreground">
           Account
         </Text>
-        <View
-          style={{
-            backgroundColor: Colors.surface,
-            borderRadius: BorderRadius.lg,
-            borderCurve: "continuous",
-            overflow: "hidden",
-            marginBottom: Spacing.xxl,
-          }}
-        >
+        <View className="mb-6 overflow-hidden rounded-[14px] bg-card">
           {[
             { icon: "👤", label: "Edit Profile", action: () => {} },
             { icon: "🔒", label: "Change Password", action: () => {} },
@@ -220,55 +124,27 @@ export default function SettingsScreen() {
             <Pressable
               key={item.label}
               onPress={item.action}
-              style={({ pressed }) => ({
-                flexDirection: "row",
-                alignItems: "center",
-                gap: Spacing.md,
-                paddingHorizontal: Spacing.lg,
-                paddingVertical: Spacing.lg,
-                backgroundColor: pressed ? Colors.borderLight : "transparent",
-                borderBottomWidth: i < 3 ? 1 : 0,
-                borderBottomColor: Colors.divider,
-              })}
+              className={cn(
+                "flex-row items-center gap-3 px-4 py-4 active:bg-muted",
+                i < 3 && "border-b border-border"
+              )}
             >
-              <Text style={{ fontSize: 20 }}>{item.icon}</Text>
+              <Text className="text-xl">{item.icon}</Text>
               <Text
-                style={{
-                  flex: 1,
-                  fontSize: FontSize.md,
-                  color: Colors.text,
-                }}
+                className="flex-1 text-[15px] text-foreground"
               >
                 {item.label}
               </Text>
-              <Text style={{ color: Colors.textTertiary }}>→</Text>
+              <Text className="text-muted-foreground">→</Text>
             </Pressable>
           ))}
         </View>
 
         {/* Quick Links */}
-        <Text
-          style={{
-            fontSize: FontSize.sm,
-            fontWeight: "600",
-            color: Colors.textSecondary,
-            textTransform: "uppercase",
-            letterSpacing: 0.5,
-            marginBottom: Spacing.sm,
-            marginLeft: Spacing.xs,
-          }}
-        >
+        <Text className="mb-2 ml-1 text-[13px] font-semibold uppercase tracking-[0.5px] text-muted-foreground">
           Quick Links
         </Text>
-        <View
-          style={{
-            backgroundColor: Colors.surface,
-            borderRadius: BorderRadius.lg,
-            borderCurve: "continuous",
-            overflow: "hidden",
-            marginBottom: Spacing.xxl,
-          }}
-        >
+        <View className="mb-6 overflow-hidden rounded-[14px] bg-card">
           {[
             {
               icon: "💾",
@@ -289,28 +165,18 @@ export default function SettingsScreen() {
             <Pressable
               key={item.label}
               onPress={item.action}
-              style={({ pressed }) => ({
-                flexDirection: "row",
-                alignItems: "center",
-                gap: Spacing.md,
-                paddingHorizontal: Spacing.lg,
-                paddingVertical: Spacing.lg,
-                backgroundColor: pressed ? Colors.borderLight : "transparent",
-                borderBottomWidth: i < 2 ? 1 : 0,
-                borderBottomColor: Colors.divider,
-              })}
+              className={cn(
+                "flex-row items-center gap-3 px-4 py-4 active:bg-muted",
+                i < 2 && "border-b border-border"
+              )}
             >
-              <Text style={{ fontSize: 20 }}>{item.icon}</Text>
+              <Text className="text-xl">{item.icon}</Text>
               <Text
-                style={{
-                  flex: 1,
-                  fontSize: FontSize.md,
-                  color: Colors.text,
-                }}
+                className="flex-1 text-[15px] text-foreground"
               >
                 {item.label}
               </Text>
-              <Text style={{ color: Colors.textTertiary }}>→</Text>
+              <Text className="text-muted-foreground">→</Text>
             </Pressable>
           ))}
         </View>
@@ -318,36 +184,15 @@ export default function SettingsScreen() {
         {/* Logout */}
         <Pressable
           onPress={handleLogout}
-          style={({ pressed }) => ({
-            padding: Spacing.lg,
-            backgroundColor: pressed ? Colors.dangerLight : Colors.surface,
-            borderRadius: BorderRadius.md,
-            borderCurve: "continuous",
-            alignItems: "center",
-            borderWidth: 1,
-            borderColor: Colors.danger,
-          })}
+          className="items-center rounded-[10px] border border-destructive bg-card p-4 active:bg-destructive/10"
         >
-          <Text
-            style={{
-              fontSize: FontSize.md,
-              fontWeight: "700",
-              color: Colors.danger,
-            }}
-          >
+          <Text className="text-[15px] font-bold text-destructive">
             Log Out
           </Text>
         </Pressable>
 
         {/* App version */}
-        <Text
-          style={{
-            fontSize: FontSize.xs,
-            color: Colors.textTertiary,
-            textAlign: "center",
-            marginTop: Spacing.xxl,
-          }}
-        >
+        <Text className="mt-6 text-center text-[11px] text-muted-foreground">
           AgriMart v1.0.0 · Expo SDK 54
         </Text>
       </View>

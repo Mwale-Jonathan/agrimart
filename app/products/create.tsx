@@ -2,9 +2,10 @@ import React, { useState } from "react";
 import { View, Text, TextInput, Pressable, ScrollView, Alert } from "react-native";
 import { router } from "expo-router";
 import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
+import { Colors } from "@/src/constants";
 import { CATEGORIES } from "@/src/data/mock-data";
 import type { ProductUnit, AvailabilityStatus } from "@/src/types";
+import { cn } from "@/src/lib/utils";
 
 const UNITS: ProductUnit[] = ["kg", "25kg bag", "50kg bag", "crate", "bunch", "tonne", "litre", "piece"];
 
@@ -42,62 +43,161 @@ export default function CreateProductScreen() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: Colors.background }} contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerClassName="p-4 pb-10"
+      keyboardShouldPersistTaps="handled"
+    >
       {/* Image placeholder */}
-      <Pressable style={{ height: 160, backgroundColor: Colors.borderLight, borderRadius: BorderRadius.lg, borderCurve: "continuous", justifyContent: "center", alignItems: "center", borderWidth: 2, borderColor: Colors.border, borderStyle: "dashed", marginBottom: Spacing.xl }}>
-        <Text style={{ fontSize: 36, marginBottom: Spacing.sm }}>📷</Text>
-        <Text style={{ fontSize: FontSize.md, fontWeight: "600", color: Colors.textSecondary }}>Add Product Photo</Text>
-        <Text style={{ fontSize: FontSize.xs, color: Colors.textTertiary, marginTop: 4 }}>Tap to upload (demo)</Text>
+      <Pressable className="mb-5 h-40 items-center justify-center rounded-[14px] border-2 border-dashed border-border bg-muted">
+        <Text className="mb-2 text-4xl">📷</Text>
+        <Text className="text-[15px] font-semibold text-muted-foreground">
+          Add Product Photo
+        </Text>
+        <Text className="mt-1 text-[11px] text-muted-foreground">
+          Tap to upload (demo)
+        </Text>
       </Pressable>
 
       {/* Product Name */}
-      <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: Colors.text, marginBottom: Spacing.sm }}>Product Name *</Text>
-      <TextInput value={name} onChangeText={setName} placeholder="e.g. White Maize, Tomatoes" placeholderTextColor={Colors.textTertiary} style={{ backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: BorderRadius.md, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.md, fontSize: FontSize.md, color: Colors.text, marginBottom: Spacing.lg }} />
+      <Text className="mb-2 text-[13px] font-semibold text-foreground">
+        Product Name *
+      </Text>
+      <TextInput
+        value={name}
+        onChangeText={setName}
+        placeholder="e.g. White Maize, Tomatoes"
+        placeholderTextColor={Colors.textTertiary}
+        className="mb-4 rounded-[10px] border border-border bg-card px-4 py-3 text-[15px] text-foreground"
+      />
 
       {/* Category */}
-      <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: Colors.text, marginBottom: Spacing.sm }}>Category *</Text>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: Spacing.sm, marginBottom: Spacing.lg }}>
+      <Text className="mb-2 text-[13px] font-semibold text-foreground">
+        Category *
+      </Text>
+      <View className="mb-4 flex-row flex-wrap gap-2">
         {CATEGORIES.map(cat => (
-          <Pressable key={cat.id} onPress={() => setCategoryId(cat.id)} style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderRadius: BorderRadius.full, backgroundColor: categoryId === cat.id ? Colors.primary : Colors.surface, borderWidth: 1, borderColor: categoryId === cat.id ? Colors.primary : Colors.border }}>
-            <Text style={{ fontSize: 14 }}>{cat.icon}</Text>
-            <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: categoryId === cat.id ? Colors.textInverse : Colors.text }}>{cat.name}</Text>
+          <Pressable
+            key={cat.id}
+            onPress={() => setCategoryId(cat.id)}
+            className={cn(
+              "flex-row items-center gap-1.5 rounded-full border px-3 py-2",
+              categoryId === cat.id
+                ? "border-primary bg-primary"
+                : "border-border bg-card"
+            )}
+          >
+            <Text className="text-sm">{cat.icon}</Text>
+            <Text
+              className={cn(
+                "text-[13px] font-semibold",
+                categoryId === cat.id
+                  ? "text-primary-foreground"
+                  : "text-foreground"
+              )}
+            >
+              {cat.name}
+            </Text>
           </Pressable>
         ))}
       </View>
 
       {/* Price & Unit */}
-      <View style={{ flexDirection: "row", gap: Spacing.md, marginBottom: Spacing.lg }}>
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: Colors.text, marginBottom: Spacing.sm }}>Price (ZMW) *</Text>
-          <TextInput value={price} onChangeText={setPrice} placeholder="0" placeholderTextColor={Colors.textTertiary} keyboardType="numeric" style={{ backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: BorderRadius.md, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.md, fontSize: FontSize.md, color: Colors.text }} />
+      <View className="mb-4 flex-row gap-3">
+        <View className="flex-1">
+          <Text className="mb-2 text-[13px] font-semibold text-foreground">
+            Price (ZMW) *
+          </Text>
+          <TextInput
+            value={price}
+            onChangeText={setPrice}
+            placeholder="0"
+            placeholderTextColor={Colors.textTertiary}
+            keyboardType="numeric"
+            className="rounded-[10px] border border-border bg-card px-4 py-3 text-[15px] text-foreground"
+          />
         </View>
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: Colors.text, marginBottom: Spacing.sm }}>Quantity *</Text>
-          <TextInput value={quantity} onChangeText={setQuantity} placeholder="0" placeholderTextColor={Colors.textTertiary} keyboardType="numeric" style={{ backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: BorderRadius.md, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.md, fontSize: FontSize.md, color: Colors.text }} />
+        <View className="flex-1">
+          <Text className="mb-2 text-[13px] font-semibold text-foreground">
+            Quantity *
+          </Text>
+          <TextInput
+            value={quantity}
+            onChangeText={setQuantity}
+            placeholder="0"
+            placeholderTextColor={Colors.textTertiary}
+            keyboardType="numeric"
+            className="rounded-[10px] border border-border bg-card px-4 py-3 text-[15px] text-foreground"
+          />
         </View>
       </View>
 
       {/* Unit */}
-      <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: Colors.text, marginBottom: Spacing.sm }}>Unit *</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: Spacing.lg }} contentContainerStyle={{ gap: Spacing.sm }}>
+      <Text className="mb-2 text-[13px] font-semibold text-foreground">
+        Unit *
+      </Text>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        className="mb-4"
+        contentContainerClassName="gap-2"
+      >
         {UNITS.map(u => (
-          <Pressable key={u} onPress={() => setUnit(u)} style={{ paddingHorizontal: Spacing.lg, paddingVertical: Spacing.sm, borderRadius: BorderRadius.full, backgroundColor: unit === u ? Colors.primary : Colors.surface, borderWidth: 1, borderColor: unit === u ? Colors.primary : Colors.border }}>
-            <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: unit === u ? Colors.textInverse : Colors.text }}>{u}</Text>
+          <Pressable
+            key={u}
+            onPress={() => setUnit(u)}
+            className={cn(
+              "rounded-full border px-4 py-2",
+              unit === u ? "border-primary bg-primary" : "border-border bg-card"
+            )}
+          >
+            <Text
+              className={cn(
+                "text-[13px] font-semibold",
+                unit === u ? "text-primary-foreground" : "text-foreground"
+              )}
+            >
+              {u}
+            </Text>
           </Pressable>
         ))}
       </ScrollView>
 
       {/* Description */}
-      <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: Colors.text, marginBottom: Spacing.sm }}>Description</Text>
-      <TextInput value={description} onChangeText={setDescription} placeholder="Describe your product..." placeholderTextColor={Colors.textTertiary} multiline numberOfLines={4} textAlignVertical="top" style={{ backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: BorderRadius.md, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.md, fontSize: FontSize.md, color: Colors.text, minHeight: 100, marginBottom: Spacing.lg }} />
+      <Text className="mb-2 text-[13px] font-semibold text-foreground">
+        Description
+      </Text>
+      <TextInput
+        value={description}
+        onChangeText={setDescription}
+        placeholder="Describe your product..."
+        placeholderTextColor={Colors.textTertiary}
+        multiline
+        numberOfLines={4}
+        textAlignVertical="top"
+        className="mb-4 min-h-[100px] rounded-[10px] border border-border bg-card px-4 py-3 text-[15px] text-foreground"
+      />
 
       {/* Location */}
-      <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: Colors.text, marginBottom: Spacing.sm }}>Location</Text>
-      <TextInput value={location} onChangeText={setLocation} placeholder="e.g. Chongwe, Kafue" placeholderTextColor={Colors.textTertiary} style={{ backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: BorderRadius.md, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.md, fontSize: FontSize.md, color: Colors.text, marginBottom: Spacing.xxl }} />
+      <Text className="mb-2 text-[13px] font-semibold text-foreground">
+        Location
+      </Text>
+      <TextInput
+        value={location}
+        onChangeText={setLocation}
+        placeholder="e.g. Chongwe, Kafue"
+        placeholderTextColor={Colors.textTertiary}
+        className="mb-6 rounded-[10px] border border-border bg-card px-4 py-3 text-[15px] text-foreground"
+      />
 
       {/* Submit */}
-      <Pressable onPress={handleSubmit} style={({ pressed }) => ({ backgroundColor: pressed ? Colors.primaryDark : Colors.primary, borderRadius: BorderRadius.md, borderCurve: "continuous", paddingVertical: Spacing.lg, alignItems: "center" })}>
-        <Text style={{ fontSize: FontSize.lg, fontWeight: "700", color: Colors.textInverse }}>List Product</Text>
+      <Pressable
+        onPress={handleSubmit}
+        className="items-center rounded-[10px] bg-primary py-4 active:opacity-90"
+      >
+        <Text className="text-[17px] font-bold text-primary-foreground">
+          List Product
+        </Text>
       </Pressable>
     </ScrollView>
   );

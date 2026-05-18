@@ -1,8 +1,7 @@
 import React from "react";
-import { View, Text, ScrollView, Pressable, FlatList } from "react-native";
+import { View, Text, ScrollView, Pressable } from "react-native";
 import { Link, router } from "expo-router";
 import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
 import { CATEGORIES } from "@/src/data/mock-data";
 import { ProductCard } from "@/src/components/product-card";
 
@@ -20,137 +19,56 @@ export default function HomeScreen() {
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
-      style={{ flex: 1, backgroundColor: Colors.background }}
-      contentContainerStyle={{ paddingBottom: 32 }}
+      className="flex-1 bg-background"
+      contentContainerClassName="pb-8"
     >
       {/* Welcome Hero */}
-      <View
-        style={{
-          marginHorizontal: Spacing.lg,
-          marginTop: Spacing.lg,
-          borderRadius: BorderRadius.xl,
-          borderCurve: "continuous",
-          overflow: "hidden",
-          backgroundColor: Colors.primary,
-          padding: Spacing.xxl,
-        }}
-      >
-        <Text
-          style={{
-            fontSize: FontSize.sm,
-            color: "rgba(255,255,255,0.8)",
-            fontWeight: "500",
-          }}
-        >
+      <View className="mx-4 mt-4 overflow-hidden rounded-[20px] bg-primary p-6">
+        <Text className="text-[13px] font-medium text-primary-foreground/80">
           Welcome back,
         </Text>
-        <Text
-          style={{
-            fontSize: FontSize.xxl,
-            fontWeight: "800",
-            color: Colors.textInverse,
-            marginTop: 2,
-          }}
-        >
+        <Text className="mt-0.5 text-2xl font-extrabold text-primary-foreground">
           {currentUser?.name || "User"} 👋
         </Text>
-        <Text
-          style={{
-            fontSize: FontSize.sm,
-            color: "rgba(255,255,255,0.75)",
-            marginTop: Spacing.sm,
-            lineHeight: 20,
-          }}
-        >
+        <Text className="mt-2 text-[13px] leading-5 text-primary-foreground/75">
           {isFarmer
             ? "Manage your produce listings and connect with buyers across Zambia."
             : "Find fresh produce, compare prices, and connect with local farmers."}
         </Text>
 
         {/* Quick Actions */}
-        <View
-          style={{
-            flexDirection: "row",
-            gap: Spacing.md,
-            marginTop: Spacing.xl,
-          }}
-        >
+        <View className="mt-5 flex-row gap-3">
           <Pressable
             onPress={() =>
               isFarmer
                 ? router.push("/products/create")
                 : router.push("/(tabs)/(products)")
             }
-            style={({ pressed }) => ({
-              flex: 1,
-              backgroundColor: pressed
-                ? "rgba(255,255,255,0.95)"
-                : "rgba(255,255,255,0.9)",
-              borderRadius: BorderRadius.md,
-              borderCurve: "continuous",
-              paddingVertical: Spacing.md,
-              alignItems: "center",
-            })}
+            className="flex-1 items-center rounded-[10px] bg-primary-foreground/90 py-3 active:bg-primary-foreground"
           >
-            <Text style={{ fontSize: 20, marginBottom: 4 }}>
+            <Text className="mb-1 text-xl">
               {isFarmer ? "➕" : "🛒"}
             </Text>
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                fontWeight: "700",
-                color: Colors.primary,
-              }}
-            >
+            <Text className="text-[13px] font-bold text-primary">
               {isFarmer ? "Add Product" : "Browse"}
             </Text>
           </Pressable>
           <Pressable
             onPress={() => router.push("/(tabs)/(map)")}
-            style={({ pressed }) => ({
-              flex: 1,
-              backgroundColor: pressed
-                ? "rgba(255,255,255,0.95)"
-                : "rgba(255,255,255,0.9)",
-              borderRadius: BorderRadius.md,
-              borderCurve: "continuous",
-              paddingVertical: Spacing.md,
-              alignItems: "center",
-            })}
+            className="flex-1 items-center rounded-[10px] bg-primary-foreground/90 py-3 active:bg-primary-foreground"
           >
-            <Text style={{ fontSize: 20, marginBottom: 4 }}>📍</Text>
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                fontWeight: "700",
-                color: Colors.primary,
-              }}
-            >
+            <Text className="mb-1 text-xl">📍</Text>
+            <Text className="text-[13px] font-bold text-primary">
               Nearby
             </Text>
           </Pressable>
           {isFarmer && (
             <Pressable
               onPress={() => router.push("/farmer/listings")}
-              style={({ pressed }) => ({
-                flex: 1,
-                backgroundColor: pressed
-                  ? "rgba(255,255,255,0.95)"
-                  : "rgba(255,255,255,0.9)",
-                borderRadius: BorderRadius.md,
-                borderCurve: "continuous",
-                paddingVertical: Spacing.md,
-                alignItems: "center",
-              })}
+              className="flex-1 items-center rounded-[10px] bg-primary-foreground/90 py-3 active:bg-primary-foreground"
             >
-              <Text style={{ fontSize: 20, marginBottom: 4 }}>📋</Text>
-              <Text
-                style={{
-                  fontSize: FontSize.sm,
-                  fontWeight: "700",
-                  color: Colors.primary,
-                }}
-              >
+              <Text className="mb-1 text-xl">📋</Text>
+              <Text className="text-[13px] font-bold text-primary">
                 Listings
               </Text>
             </Pressable>
@@ -159,25 +77,14 @@ export default function HomeScreen() {
       </View>
 
       {/* Categories */}
-      <View style={{ marginTop: Spacing.xxl }}>
-        <Text
-          style={{
-            fontSize: FontSize.xl,
-            fontWeight: "700",
-            color: Colors.text,
-            marginHorizontal: Spacing.lg,
-            marginBottom: Spacing.md,
-          }}
-        >
+      <View className="mt-6">
+        <Text className="mx-4 mb-3 text-xl font-bold text-foreground">
           Categories
         </Text>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{
-            paddingHorizontal: Spacing.lg,
-            gap: Spacing.md,
-          }}
+          contentContainerClassName="gap-3 px-4"
         >
           {CATEGORIES.map((cat) => (
             <Pressable
@@ -188,30 +95,12 @@ export default function HomeScreen() {
                   params: { category: cat.id },
                 })
               }
-              style={({ pressed }) => ({
-                width: 100,
-                alignItems: "center",
-                paddingVertical: Spacing.lg,
-                paddingHorizontal: Spacing.sm,
-                backgroundColor: pressed
-                  ? Colors.primaryFaint
-                  : Colors.surface,
-                borderRadius: BorderRadius.lg,
-                borderCurve: "continuous",
-                boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
-              })}
+              className="w-[100px] items-center rounded-[14px] bg-card px-2 py-4 shadow-sm active:bg-primary/10"
             >
-              <Text style={{ fontSize: 32, marginBottom: Spacing.sm }}>
+              <Text className="mb-2 text-[32px]">
                 {cat.icon}
               </Text>
-              <Text
-                style={{
-                  fontSize: FontSize.sm,
-                  fontWeight: "600",
-                  color: Colors.text,
-                  textAlign: "center",
-                }}
-              >
+              <Text className="text-center text-[13px] font-semibold text-foreground">
                 {cat.name}
               </Text>
             </Pressable>
@@ -220,50 +109,23 @@ export default function HomeScreen() {
       </View>
 
       {/* Featured Products */}
-      <View style={{ marginTop: Spacing.xxl }}>
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginHorizontal: Spacing.lg,
-            marginBottom: Spacing.md,
-          }}
-        >
-          <Text
-            style={{
-              fontSize: FontSize.xl,
-              fontWeight: "700",
-              color: Colors.text,
-            }}
-          >
+      <View className="mt-6">
+        <View className="mx-4 mb-3 flex-row items-center justify-between">
+          <Text className="text-xl font-bold text-foreground">
             Featured Products
           </Text>
           <Link href="/(tabs)/(products)" asChild>
             <Pressable>
-              <Text
-                style={{
-                  fontSize: FontSize.sm,
-                  fontWeight: "600",
-                  color: Colors.primary,
-                }}
-              >
+              <Text className="text-[13px] font-semibold text-primary">
                 View All →
               </Text>
             </Pressable>
           </Link>
         </View>
 
-        <View
-          style={{
-            flexDirection: "row",
-            flexWrap: "wrap",
-            paddingHorizontal: Spacing.lg,
-            gap: Spacing.md,
-          }}
-        >
+        <View className="flex-row flex-wrap gap-3 px-4">
           {featuredProducts.map((product) => (
-            <View key={product.id} style={{ width: "48%" }}>
+            <View key={product.id} className="w-[48%]">
               <ProductCard
                 product={product}
                 supplierName={getSupplierName(product.supplierId)}
@@ -274,15 +136,8 @@ export default function HomeScreen() {
       </View>
 
       {/* Quick Links */}
-      <View style={{ marginTop: Spacing.xxl, paddingHorizontal: Spacing.lg }}>
-        <Text
-          style={{
-            fontSize: FontSize.xl,
-            fontWeight: "700",
-            color: Colors.text,
-            marginBottom: Spacing.md,
-          }}
-        >
+      <View className="mt-6 px-4">
+        <Text className="mb-3 text-xl font-bold text-foreground">
           Quick Links
         </Text>
         {[
@@ -292,32 +147,15 @@ export default function HomeScreen() {
         ].map((link) => (
           <Link key={link.href} href={link.href} asChild>
             <Pressable
-              style={({ pressed }) => ({
-                flexDirection: "row",
-                alignItems: "center",
-                gap: Spacing.md,
-                padding: Spacing.lg,
-                backgroundColor: pressed
-                  ? Colors.primaryFaint
-                  : Colors.surface,
-                borderRadius: BorderRadius.md,
-                borderCurve: "continuous",
-                marginBottom: Spacing.sm,
-                boxShadow: "0 1px 2px rgba(0,0,0,0.04)",
-              })}
+              className="mb-2 flex-row items-center gap-3 rounded-[10px] bg-card p-4 shadow-sm active:bg-primary/10"
             >
-              <Text style={{ fontSize: 24 }}>{link.icon}</Text>
+              <Text className="text-2xl">{link.icon}</Text>
               <Text
-                style={{
-                  flex: 1,
-                  fontSize: FontSize.md,
-                  fontWeight: "600",
-                  color: Colors.text,
-                }}
+                className="flex-1 text-[15px] font-semibold text-foreground"
               >
                 {link.label}
               </Text>
-              <Text style={{ fontSize: 16, color: Colors.textTertiary }}>
+              <Text className="text-base text-muted-foreground">
                 →
               </Text>
             </Pressable>

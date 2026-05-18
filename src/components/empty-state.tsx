@@ -1,6 +1,5 @@
 import React from "react";
 import { View, Text, Pressable } from "react-native";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
 
 interface EmptyStateProps {
   icon: string;
@@ -18,56 +17,20 @@ export function EmptyState({
   onAction,
 }: EmptyStateProps) {
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        paddingHorizontal: Spacing.xxxl,
-        paddingVertical: 60,
-      }}
-    >
-      <Text style={{ fontSize: 48, marginBottom: Spacing.lg }}>{icon}</Text>
-      <Text
-        style={{
-          fontSize: FontSize.xl,
-          fontWeight: "700",
-          color: Colors.text,
-          textAlign: "center",
-          marginBottom: Spacing.sm,
-        }}
-      >
+    <View className="flex-1 items-center justify-center px-8 py-[60px]">
+      <Text className="mb-4 text-5xl">{icon}</Text>
+      <Text className="mb-2 text-center text-xl font-bold text-foreground">
         {title}
       </Text>
-      <Text
-        style={{
-          fontSize: FontSize.md,
-          color: Colors.textSecondary,
-          textAlign: "center",
-          lineHeight: 22,
-        }}
-      >
+      <Text className="text-center text-[15px] leading-[22px] text-muted-foreground">
         {message}
       </Text>
       {actionLabel && onAction && (
         <Pressable
           onPress={onAction}
-          style={{
-            marginTop: Spacing.xl,
-            backgroundColor: Colors.primary,
-            paddingHorizontal: Spacing.xxl,
-            paddingVertical: Spacing.md,
-            borderRadius: BorderRadius.md,
-            borderCurve: "continuous",
-          }}
+          className="mt-5 rounded-[10px] bg-primary px-6 py-3 active:opacity-90"
         >
-          <Text
-            style={{
-              fontSize: FontSize.md,
-              fontWeight: "600",
-              color: Colors.textInverse,
-            }}
-          >
+          <Text className="text-[15px] font-semibold text-primary-foreground">
             {actionLabel}
           </Text>
         </Pressable>
@@ -78,21 +41,9 @@ export function EmptyState({
 
 export function LoadingState({ message = "Loading..." }: { message?: string }) {
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        paddingVertical: 60,
-      }}
-    >
-      <Text style={{ fontSize: 32, marginBottom: Spacing.md }}>⏳</Text>
-      <Text
-        style={{
-          fontSize: FontSize.md,
-          color: Colors.textSecondary,
-        }}
-      >
+    <View className="flex-1 items-center justify-center py-[60px]">
+      <Text className="mb-3 text-[32px]">⏳</Text>
+      <Text className="text-[15px] text-muted-foreground">
         {message}
       </Text>
     </View>

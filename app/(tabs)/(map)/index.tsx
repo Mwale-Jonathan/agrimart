@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
 import { router } from "expo-router";
 import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius, DEFAULT_LOCATION } from "@/src/constants";
+import { DEFAULT_LOCATION } from "@/src/constants";
 import { calculateDistance, formatDistance, formatPrice } from "@/src/lib/helpers";
 import { ContactButtons } from "@/src/components/contact-buttons";
 
@@ -53,124 +53,52 @@ export default function MapScreen() {
     return Array.from(supplierMap.values()).sort(
       (a, b) => a.distance - b.distance
     );
-  }, [products, allUsers]);
+  }, [products, allUsers, userLat, userLon]);
 
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
-      style={{ flex: 1, backgroundColor: Colors.background }}
-      contentContainerStyle={{ paddingBottom: 32 }}
+      className="flex-1 bg-background"
+      contentContainerClassName="pb-8"
     >
       {/* Map placeholder */}
-      <View
-        style={{
-          margin: Spacing.lg,
-          height: 200,
-          backgroundColor: Colors.primaryFaint,
-          borderRadius: BorderRadius.xl,
-          borderCurve: "continuous",
-          justifyContent: "center",
-          alignItems: "center",
-          borderWidth: 2,
-          borderColor: Colors.primaryLight,
-          borderStyle: "dashed",
-        }}
-      >
-        <Text style={{ fontSize: 48, marginBottom: Spacing.sm }}>🗺️</Text>
-        <Text
-          style={{
-            fontSize: FontSize.md,
-            fontWeight: "600",
-            color: Colors.primary,
-          }}
-        >
+      <View className="m-4 h-[200px] items-center justify-center rounded-[20px] border-2 border-dashed border-primary/30 bg-primary/10">
+        <Text className="mb-2 text-5xl">🗺️</Text>
+        <Text className="text-[15px] font-semibold text-primary">
           Map View
         </Text>
-        <Text
-          style={{
-            fontSize: FontSize.sm,
-            color: Colors.textSecondary,
-            marginTop: 4,
-          }}
-        >
+        <Text className="mt-1 text-[13px] text-muted-foreground">
           Lusaka, Zambia (Default)
         </Text>
-        <Text
-          style={{
-            fontSize: FontSize.xs,
-            color: Colors.textTertiary,
-            marginTop: Spacing.sm,
-            textAlign: "center",
-            paddingHorizontal: Spacing.xxl,
-          }}
-        >
+        <Text className="mt-2 px-6 text-center text-[11px] text-muted-foreground">
           Interactive map requires a custom build. Showing nearby suppliers list
           below.
         </Text>
       </View>
 
       {/* Nearby Suppliers */}
-      <View style={{ paddingHorizontal: Spacing.lg }}>
-        <Text
-          style={{
-            fontSize: FontSize.xl,
-            fontWeight: "700",
-            color: Colors.text,
-            marginBottom: Spacing.md,
-          }}
-        >
+      <View className="px-4">
+        <Text className="mb-3 text-xl font-bold text-foreground">
           Nearby Suppliers
         </Text>
-        <Text
-          style={{
-            fontSize: FontSize.sm,
-            color: Colors.textSecondary,
-            marginBottom: Spacing.lg,
-          }}
-        >
+        <Text className="mb-4 text-[13px] text-muted-foreground">
           Distances from Lusaka CBD
         </Text>
 
-        <View style={{ gap: Spacing.md }}>
+        <View className="gap-3">
           {suppliersWithDistance.map(({ user, products: supplierProducts, distance }) => (
             <Pressable
               key={user.id}
               onPress={() => router.push(`/suppliers/${user.id}`)}
-              style={({ pressed }) => ({
-                backgroundColor: pressed
-                  ? Colors.borderLight
-                  : Colors.surface,
-                borderRadius: BorderRadius.lg,
-                borderCurve: "continuous",
-                padding: Spacing.lg,
-                boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
-              })}
+              className="rounded-[14px] bg-card p-4 shadow-sm active:bg-muted"
             >
-              <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "flex-start",
-                  gap: Spacing.md,
-                }}
-              >
+              <View className="flex-row items-start gap-3">
                 {/* Avatar */}
                 <View
-                  style={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: 24,
-                    backgroundColor: user.avatarColor,
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
+                  className="size-12 items-center justify-center rounded-full"
+                  style={{ backgroundColor: user.avatarColor }}
                 >
-                  <Text
-                    style={{
-                      fontSize: 18,
-                      fontWeight: "700",
-                      color: Colors.textInverse,
-                    }}
-                  >
+                  <Text className="text-lg font-bold text-primary-foreground">
                     {user.name
                       .split(" ")
                       .map((w) => w[0])
@@ -179,33 +107,14 @@ export default function MapScreen() {
                   </Text>
                 </View>
 
-                <View style={{ flex: 1 }}>
-                  <Text
-                    style={{
-                      fontSize: FontSize.lg,
-                      fontWeight: "700",
-                      color: Colors.text,
-                    }}
-                  >
+                <View className="flex-1">
+                  <Text className="text-[17px] font-bold text-foreground">
                     {user.name}
                   </Text>
-                  <Text
-                    style={{
-                      fontSize: FontSize.sm,
-                      color: Colors.textSecondary,
-                      marginTop: 2,
-                    }}
-                  >
+                  <Text className="mt-0.5 text-[13px] text-muted-foreground">
                     📍 {user.location}, {user.province}
                   </Text>
-                  <Text
-                    style={{
-                      fontSize: FontSize.sm,
-                      color: Colors.primary,
-                      fontWeight: "600",
-                      marginTop: 4,
-                    }}
-                  >
+                  <Text className="mt-1 text-[13px] font-semibold text-primary">
                     {formatDistance(distance)} away ·{" "}
                     {supplierProducts.length} product
                     {supplierProducts.length !== 1 ? "s" : ""}
@@ -219,36 +128,18 @@ export default function MapScreen() {
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                style={{ marginTop: Spacing.md }}
-                contentContainerStyle={{ gap: Spacing.sm }}
+                className="mt-3"
+                contentContainerClassName="gap-2"
               >
                 {supplierProducts.slice(0, 4).map((p) => (
                   <View
                     key={p.id}
-                    style={{
-                      backgroundColor: Colors.background,
-                      paddingHorizontal: Spacing.md,
-                      paddingVertical: Spacing.sm,
-                      borderRadius: BorderRadius.sm,
-                      borderCurve: "continuous",
-                    }}
+                    className="rounded-md bg-background px-3 py-2"
                   >
-                    <Text
-                      style={{
-                        fontSize: FontSize.sm,
-                        fontWeight: "600",
-                        color: Colors.text,
-                      }}
-                    >
+                    <Text className="text-[13px] font-semibold text-foreground">
                       {p.name}
                     </Text>
-                    <Text
-                      style={{
-                        fontSize: FontSize.xs,
-                        color: Colors.primary,
-                        fontWeight: "600",
-                      }}
-                    >
+                    <Text className="text-[11px] font-semibold text-primary">
                       {formatPrice(p.price)}/{p.unit}
                     </Text>
                   </View>

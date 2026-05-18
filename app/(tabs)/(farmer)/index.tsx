@@ -1,73 +1,45 @@
-import React from "react";
-import { View, Text, ScrollView, Pressable } from "react-native";
-import { router } from "expo-router";
-import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
-import { formatPrice, formatDate } from "@/src/lib/helpers";
 import { AvailabilityBadge } from "@/src/components/availability-badge";
+import { AppContext } from "@/src/context/app-context";
+import { formatPrice } from "@/src/lib/helpers";
+import { cn } from "@/src/lib/utils";
+import { router } from "expo-router";
+import React from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
 export default function FarmerDashboard() {
   const { currentUser, products } = React.use(AppContext);
 
-  const myProducts = products.filter(
-    (p) => p.supplierId === currentUser?.id
-  );
+  const myProducts = products.filter((p) => p.supplierId === currentUser?.id);
   const activeCount = myProducts.filter(
-    (p) => p.availability === "available" || p.availability === "limited"
+    (p) => p.availability === "available" || p.availability === "limited",
   ).length;
   const soldOutCount = myProducts.filter(
-    (p) => p.availability === "sold_out"
+    (p) => p.availability === "sold_out",
   ).length;
 
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
-      style={{ flex: 1, backgroundColor: Colors.background }}
-      contentContainerStyle={{ paddingBottom: 32 }}
+      className="flex-1 bg-background"
+      contentContainerClassName="pb-8"
     >
       {/* Stats */}
-      <View
-        style={{
-          flexDirection: "row",
-          gap: Spacing.md,
-          padding: Spacing.lg,
-        }}
-      >
+      <View className="flex-row gap-3 p-4">
         {[
-          { label: "Total", value: myProducts.length, color: Colors.primary },
-          { label: "Active", value: activeCount, color: Colors.available },
-          { label: "Sold Out", value: soldOutCount, color: Colors.soldOut },
+          { label: "Total", value: myProducts.length, color: "text-primary" },
+          { label: "Active", value: activeCount, color: "text-primary" },
+          { label: "Sold Out", value: soldOutCount, color: "text-destructive" },
         ].map((stat) => (
           <View
             key={stat.label}
-            style={{
-              flex: 1,
-              backgroundColor: Colors.surface,
-              borderRadius: BorderRadius.lg,
-              borderCurve: "continuous",
-              padding: Spacing.lg,
-              alignItems: "center",
-              boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
-            }}
+            className="flex-1 items-center rounded-[14px] bg-card p-4 shadow-sm"
           >
             <Text
-              style={{
-                fontSize: FontSize.xxl,
-                fontWeight: "800",
-                color: stat.color,
-                fontVariant: ["tabular-nums"],
-              }}
+              className={cn("text-2xl font-extrabold tabular-nums", stat.color)}
             >
               {stat.value}
             </Text>
-            <Text
-              style={{
-                fontSize: FontSize.xs,
-                fontWeight: "600",
-                color: Colors.textSecondary,
-                marginTop: 2,
-              }}
-            >
+            <Text className="mt-0.5 text-[11px] font-semibold text-muted-foreground">
               {stat.label}
             </Text>
           </View>
@@ -75,36 +47,17 @@ export default function FarmerDashboard() {
       </View>
 
       {/* Quick Actions */}
-      <View style={{ paddingHorizontal: Spacing.lg, gap: Spacing.sm }}>
+      <View className="gap-2 px-4">
         <Pressable
           onPress={() => router.push("/products/create")}
-          style={({ pressed }) => ({
-            flexDirection: "row",
-            alignItems: "center",
-            gap: Spacing.md,
-            padding: Spacing.lg,
-            backgroundColor: pressed ? Colors.primaryDark : Colors.primary,
-            borderRadius: BorderRadius.md,
-            borderCurve: "continuous",
-          })}
+          className="flex-row items-center gap-3 rounded-[10px] bg-primary p-4 active:opacity-90"
         >
-          <Text style={{ fontSize: 24 }}>➕</Text>
-          <View style={{ flex: 1 }}>
-            <Text
-              style={{
-                fontSize: FontSize.lg,
-                fontWeight: "700",
-                color: Colors.textInverse,
-              }}
-            >
+          <Text className="text-2xl">➕</Text>
+          <View className="flex-1">
+            <Text className="text-[17px] font-bold text-primary-foreground">
               Add New Product
             </Text>
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                color: "rgba(255,255,255,0.8)",
-              }}
-            >
+            <Text className="text-[13px] text-primary-foreground/80">
               List your produce for buyers
             </Text>
           </View>
@@ -112,122 +65,50 @@ export default function FarmerDashboard() {
 
         <Pressable
           onPress={() => router.push("/farmer/listings")}
-          style={({ pressed }) => ({
-            flexDirection: "row",
-            alignItems: "center",
-            gap: Spacing.md,
-            padding: Spacing.lg,
-            backgroundColor: pressed ? Colors.borderLight : Colors.surface,
-            borderRadius: BorderRadius.md,
-            borderCurve: "continuous",
-            borderWidth: 1,
-            borderColor: Colors.border,
-          })}
+          className="flex-row items-center gap-3 rounded-[10px] border border-border bg-card p-4 active:bg-muted"
         >
-          <Text style={{ fontSize: 24 }}>📋</Text>
-          <View style={{ flex: 1 }}>
-            <Text
-              style={{
-                fontSize: FontSize.lg,
-                fontWeight: "600",
-                color: Colors.text,
-              }}
-            >
+          <Text className="text-2xl">📋</Text>
+          <View className="flex-1">
+            <Text className="text-[17px] font-semibold text-foreground">
               Manage Listings
             </Text>
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                color: Colors.textSecondary,
-              }}
-            >
+            <Text className="text-[13px] text-muted-foreground">
               Edit, delete, or update stock
             </Text>
           </View>
-          <Text style={{ color: Colors.textTertiary }}>→</Text>
+          <Text className="text-muted-foreground">→</Text>
         </Pressable>
       </View>
 
       {/* Recent Listings */}
-      <View style={{ marginTop: Spacing.xxl, paddingHorizontal: Spacing.lg }}>
-        <Text
-          style={{
-            fontSize: FontSize.xl,
-            fontWeight: "700",
-            color: Colors.text,
-            marginBottom: Spacing.md,
-          }}
-        >
+      <View className="mt-6 px-4">
+        <Text className="mb-3 text-xl font-bold text-foreground">
           Recent Listings
         </Text>
 
         {myProducts.length === 0 ? (
-          <View
-            style={{
-              padding: Spacing.xxl,
-              alignItems: "center",
-              backgroundColor: Colors.surface,
-              borderRadius: BorderRadius.lg,
-              borderCurve: "continuous",
-            }}
-          >
-            <Text style={{ fontSize: 40, marginBottom: Spacing.md }}>🌱</Text>
-            <Text
-              style={{
-                fontSize: FontSize.md,
-                fontWeight: "600",
-                color: Colors.text,
-              }}
-            >
+          <View className="items-center rounded-[14px] bg-card p-6">
+            <Text className="mb-3 text-[40px]">🌱</Text>
+            <Text className="text-[15px] font-semibold text-foreground">
               No Listings Yet
             </Text>
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                color: Colors.textSecondary,
-                textAlign: "center",
-                marginTop: Spacing.xs,
-              }}
-            >
+            <Text className="mt-1 text-center text-[13px] text-muted-foreground">
               Add your first product to start selling on AgriMart
             </Text>
           </View>
         ) : (
-          <View style={{ gap: Spacing.sm }}>
+          <View className="gap-2">
             {myProducts.slice(0, 5).map((product) => (
               <Pressable
                 key={product.id}
                 onPress={() => router.push(`/products/${product.id}`)}
-                style={({ pressed }) => ({
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: Spacing.md,
-                  padding: Spacing.lg,
-                  backgroundColor: pressed
-                    ? Colors.borderLight
-                    : Colors.surface,
-                  borderRadius: BorderRadius.md,
-                  borderCurve: "continuous",
-                  boxShadow: "0 1px 2px rgba(0,0,0,0.04)",
-                })}
+                className="flex-row items-center gap-3 rounded-[10px] bg-card p-4 shadow-sm active:bg-muted"
               >
-                <View style={{ flex: 1 }}>
-                  <Text
-                    style={{
-                      fontSize: FontSize.md,
-                      fontWeight: "600",
-                      color: Colors.text,
-                    }}
-                  >
+                <View className="flex-1">
+                  <Text className="text-[15px] font-semibold text-foreground">
                     {product.name}
                   </Text>
-                  <Text
-                    style={{
-                      fontSize: FontSize.sm,
-                      color: Colors.textSecondary,
-                      marginTop: 2,
-                    }}
-                  >
+                  <Text className="mt-0.5 text-[13px] text-muted-foreground">
                     {formatPrice(product.price)} / {product.unit} · Qty:{" "}
                     {product.quantity}
                   </Text>

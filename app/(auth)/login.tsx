@@ -6,11 +6,10 @@ import {
   Pressable,
   ScrollView,
   Alert,
-  KeyboardAvoidingView,
 } from "react-native";
 import { Link, router } from "expo-router";
 import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
+import { Colors } from "@/src/constants";
 
 export default function LoginScreen() {
   const { login, loginAs } = React.use(AppContext);
@@ -37,66 +36,28 @@ export default function LoginScreen() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: Colors.background }}
-      contentContainerStyle={{ flexGrow: 1 }}
+      className="flex-1 bg-background"
+      contentContainerClassName="grow"
       keyboardShouldPersistTaps="handled"
     >
-      <View
-        style={{
-          flex: 1,
-          justifyContent: "center",
-          paddingHorizontal: Spacing.xxl,
-          paddingVertical: 60,
-        }}
-      >
+      <View className="flex-1 justify-center px-6 py-[60px]">
         {/* Logo */}
-        <View style={{ alignItems: "center", marginBottom: 40 }}>
-          <View
-            style={{
-              width: 72,
-              height: 72,
-              borderRadius: 20,
-              borderCurve: "continuous",
-              backgroundColor: Colors.primary,
-              justifyContent: "center",
-              alignItems: "center",
-              marginBottom: Spacing.lg,
-            }}
-          >
-            <Text style={{ fontSize: 36 }}>🌱</Text>
+        <View className="mb-10 items-center">
+          <View className="mb-4 size-[72px] items-center justify-center rounded-[20px] bg-primary">
+            <Text className="text-4xl">🌱</Text>
           </View>
-          <Text
-            style={{
-              fontSize: FontSize.xxxl,
-              fontWeight: "800",
-              color: Colors.text,
-              letterSpacing: -0.5,
-            }}
-          >
+          <Text className="text-[32px] font-extrabold text-foreground">
             AgriMart
           </Text>
-          <Text
-            style={{
-              fontSize: FontSize.md,
-              color: Colors.textSecondary,
-              marginTop: Spacing.xs,
-            }}
-          >
-            Zambia's Agricultural Marketplace
+          <Text className="mt-1 text-[15px] text-muted-foreground">
+            Zambia&apos;s Agricultural Marketplace
           </Text>
         </View>
 
         {/* Form */}
-        <View style={{ gap: Spacing.lg }}>
+        <View className="gap-4">
           <View>
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                fontWeight: "600",
-                color: Colors.text,
-                marginBottom: Spacing.sm,
-              }}
-            >
+            <Text className="mb-2 text-[13px] font-semibold text-foreground">
               Email
             </Text>
             <TextInput
@@ -106,29 +67,12 @@ export default function LoginScreen() {
               placeholderTextColor={Colors.textTertiary}
               keyboardType="email-address"
               autoCapitalize="none"
-              style={{
-                backgroundColor: Colors.surface,
-                borderWidth: 1,
-                borderColor: Colors.border,
-                borderRadius: BorderRadius.md,
-                borderCurve: "continuous",
-                paddingHorizontal: Spacing.lg,
-                paddingVertical: Spacing.md,
-                fontSize: FontSize.md,
-                color: Colors.text,
-              }}
+              className="rounded-[10px] border border-border bg-card px-4 py-3 text-[15px] text-foreground"
             />
           </View>
 
           <View>
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                fontWeight: "600",
-                color: Colors.text,
-                marginBottom: Spacing.sm,
-              }}
-            >
+            <Text className="mb-2 text-[13px] font-semibold text-foreground">
               Password
             </Text>
             <TextInput
@@ -137,57 +81,26 @@ export default function LoginScreen() {
               placeholder="Enter your password"
               placeholderTextColor={Colors.textTertiary}
               secureTextEntry
-              style={{
-                backgroundColor: Colors.surface,
-                borderWidth: 1,
-                borderColor: Colors.border,
-                borderRadius: BorderRadius.md,
-                borderCurve: "continuous",
-                paddingHorizontal: Spacing.lg,
-                paddingVertical: Spacing.md,
-                fontSize: FontSize.md,
-                color: Colors.text,
-              }}
+              className="rounded-[10px] border border-border bg-card px-4 py-3 text-[15px] text-foreground"
             />
           </View>
 
           <Pressable
             onPress={handleLogin}
-            style={({ pressed }) => ({
-              backgroundColor: pressed ? Colors.primaryDark : Colors.primary,
-              borderRadius: BorderRadius.md,
-              borderCurve: "continuous",
-              paddingVertical: Spacing.lg,
-              alignItems: "center",
-              marginTop: Spacing.sm,
-            })}
+            className="mt-2 items-center rounded-[10px] bg-primary py-4 active:opacity-90"
           >
-            <Text
-              style={{
-                fontSize: FontSize.lg,
-                fontWeight: "700",
-                color: Colors.textInverse,
-              }}
-            >
+            <Text className="text-[17px] font-bold text-primary-foreground">
               Log In
             </Text>
           </Pressable>
 
           <Link href="/(auth)/register" asChild>
             <Pressable
-              style={{
-                paddingVertical: Spacing.md,
-                alignItems: "center",
-              }}
+              className="items-center py-3"
             >
-              <Text
-                style={{
-                  fontSize: FontSize.md,
-                  color: Colors.textSecondary,
-                }}
-              >
-                Don't have an account?{" "}
-                <Text style={{ color: Colors.primary, fontWeight: "600" }}>
+              <Text className="text-[15px] text-muted-foreground">
+                Don&apos;t have an account?{" "}
+                <Text className="font-semibold text-primary">
                   Register
                 </Text>
               </Text>
@@ -196,113 +109,44 @@ export default function LoginScreen() {
         </View>
 
         {/* Demo Accounts */}
-        <View
-          style={{
-            marginTop: 40,
-            paddingTop: Spacing.xxl,
-            borderTopWidth: 1,
-            borderTopColor: Colors.border,
-          }}
-        >
-          <Text
-            style={{
-              fontSize: FontSize.sm,
-              fontWeight: "600",
-              color: Colors.textSecondary,
-              textAlign: "center",
-              marginBottom: Spacing.lg,
-            }}
-          >
+        <View className="mt-10 border-t border-border pt-6">
+          <Text className="mb-4 text-center text-[13px] font-semibold text-muted-foreground">
             Quick Demo Access
           </Text>
 
-          <View style={{ gap: Spacing.sm }}>
+          <View className="gap-2">
             <Pressable
               onPress={() => handleDemoLogin("farmer-1")}
-              style={({ pressed }) => ({
-                flexDirection: "row",
-                alignItems: "center",
-                gap: Spacing.md,
-                backgroundColor: pressed
-                  ? Colors.primaryFaint
-                  : Colors.surface,
-                borderWidth: 1,
-                borderColor: Colors.border,
-                borderRadius: BorderRadius.md,
-                borderCurve: "continuous",
-                paddingHorizontal: Spacing.lg,
-                paddingVertical: Spacing.md,
-              })}
+              className="flex-row items-center gap-3 rounded-[10px] border border-border bg-card px-4 py-3 active:bg-primary/10"
             >
-              <Text style={{ fontSize: 24 }}>🧑‍🌾</Text>
-              <View style={{ flex: 1 }}>
-                <Text
-                  style={{
-                    fontSize: FontSize.md,
-                    fontWeight: "600",
-                    color: Colors.text,
-                  }}
-                >
+              <Text className="text-2xl">🧑‍🌾</Text>
+              <View className="flex-1">
+                <Text className="text-[15px] font-semibold text-foreground">
                   Login as Farmer
                 </Text>
-                <Text
-                  style={{ fontSize: FontSize.sm, color: Colors.textSecondary }}
-                >
+                <Text className="text-[13px] text-muted-foreground">
                   Mwansa Chanda — Chongwe
                 </Text>
               </View>
-              <Text
-                style={{
-                  fontSize: FontSize.xs,
-                  fontWeight: "600",
-                  color: Colors.primary,
-                }}
-              >
+              <Text className="text-[11px] font-semibold text-primary">
                 LOGIN →
               </Text>
             </Pressable>
 
             <Pressable
               onPress={() => handleDemoLogin("consumer-1")}
-              style={({ pressed }) => ({
-                flexDirection: "row",
-                alignItems: "center",
-                gap: Spacing.md,
-                backgroundColor: pressed
-                  ? Colors.primaryFaint
-                  : Colors.surface,
-                borderWidth: 1,
-                borderColor: Colors.border,
-                borderRadius: BorderRadius.md,
-                borderCurve: "continuous",
-                paddingHorizontal: Spacing.lg,
-                paddingVertical: Spacing.md,
-              })}
+              className="flex-row items-center gap-3 rounded-[10px] border border-border bg-card px-4 py-3 active:bg-primary/10"
             >
-              <Text style={{ fontSize: 24 }}>🛒</Text>
-              <View style={{ flex: 1 }}>
-                <Text
-                  style={{
-                    fontSize: FontSize.md,
-                    fontWeight: "600",
-                    color: Colors.text,
-                  }}
-                >
+              <Text className="text-2xl">🛒</Text>
+              <View className="flex-1">
+                <Text className="text-[15px] font-semibold text-foreground">
                   Login as Buyer
                 </Text>
-                <Text
-                  style={{ fontSize: FontSize.sm, color: Colors.textSecondary }}
-                >
+                <Text className="text-[13px] text-muted-foreground">
                   Joseph Phiri — Lusaka CBD
                 </Text>
               </View>
-              <Text
-                style={{
-                  fontSize: FontSize.xs,
-                  fontWeight: "600",
-                  color: Colors.primary,
-                }}
-              >
+              <Text className="text-[11px] font-semibold text-primary">
                 LOGIN →
               </Text>
             </Pressable>

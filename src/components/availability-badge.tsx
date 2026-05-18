@@ -1,32 +1,32 @@
-import React from "react";
-import { View, Text } from "react-native";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
-import type { AvailabilityStatus } from "@/src/types";
 import { getAvailabilityLabel } from "@/src/lib/helpers";
+import { cn } from "@/src/lib/utils";
+import type { AvailabilityStatus } from "@/src/types";
+import React from "react";
+import { Text, View } from "react-native";
 
 const STATUS_CONFIG: Record<
   string,
-  { bg: string; text: string; dot: string }
+  { container: string; text: string; dot: string }
 > = {
   available: {
-    bg: Colors.primaryFaint,
-    text: Colors.available,
-    dot: Colors.available,
+    container: "bg-primary/10",
+    text: "text-primary",
+    dot: "bg-primary",
   },
   limited: {
-    bg: Colors.accentLight,
-    text: Colors.limited,
-    dot: Colors.limited,
+    container: "bg-accent/15",
+    text: "text-accent",
+    dot: "bg-accent",
   },
   sold_out: {
-    bg: Colors.dangerLight,
-    text: Colors.soldOut,
-    dot: Colors.soldOut,
+    container: "bg-destructive/10",
+    text: "text-destructive",
+    dot: "bg-destructive",
   },
   hidden: {
-    bg: Colors.borderLight,
-    text: Colors.hidden,
-    dot: Colors.hidden,
+    container: "bg-muted",
+    text: "text-muted-foreground",
+    dot: "bg-muted-foreground",
   },
 };
 
@@ -44,31 +44,25 @@ export function AvailabilityBadge({
 
   return (
     <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 6,
-        backgroundColor: config.bg,
-        paddingHorizontal: isSmall ? Spacing.sm : Spacing.md,
-        paddingVertical: isSmall ? 2 : 4,
-        borderRadius: BorderRadius.full,
-        alignSelf: "flex-start",
-      }}
+      className={cn(
+        "flex-row items-center gap-1.5 self-start rounded-full",
+        isSmall ? "px-2 py-0.5" : "px-3 py-1",
+        config.container,
+      )}
     >
       <View
-        style={{
-          width: isSmall ? 6 : 8,
-          height: isSmall ? 6 : 8,
-          borderRadius: isSmall ? 3 : 4,
-          backgroundColor: config.dot,
-        }}
+        className={cn(
+          isSmall ? "size-1.5" : "size-2",
+          "rounded-full",
+          config.dot,
+        )}
       />
       <Text
-        style={{
-          fontSize: isSmall ? FontSize.xs : FontSize.sm,
-          fontWeight: "600",
-          color: config.text,
-        }}
+        className={cn(
+          isSmall ? "text-[11px]" : "text-[13px]",
+          "font-semibold",
+          config.text,
+        )}
       >
         {getAvailabilityLabel(status)}
       </Text>

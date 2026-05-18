@@ -1,20 +1,24 @@
-import React from "react";
-import { View, Text, ScrollView, Pressable, Alert } from "react-native";
-import { router } from "expo-router";
-import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
-import { formatPrice } from "@/src/lib/helpers";
 import { AvailabilityBadge } from "@/src/components/availability-badge";
 import { EmptyState } from "@/src/components/empty-state";
+import { AppContext } from "@/src/context/app-context";
+import { formatPrice } from "@/src/lib/helpers";
+import { router } from "expo-router";
+import React from "react";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 
 export default function FarmerListingsScreen() {
-  const { currentUser, products, deleteProduct, markSoldOut } = React.use(AppContext);
-  const myProducts = products.filter(p => p.supplierId === currentUser?.id);
+  const { currentUser, products, deleteProduct, markSoldOut } =
+    React.use(AppContext);
+  const myProducts = products.filter((p) => p.supplierId === currentUser?.id);
 
   const handleDelete = (id: string, name: string) => {
     Alert.alert("Delete Product", `Remove "${name}" from your listings?`, [
       { text: "Cancel", style: "cancel" },
-      { text: "Delete", style: "destructive", onPress: () => deleteProduct(id) },
+      {
+        text: "Delete",
+        style: "destructive",
+        onPress: () => deleteProduct(id),
+      },
     ]);
   };
 
@@ -26,47 +30,94 @@ export default function FarmerListingsScreen() {
   };
 
   if (myProducts.length === 0) {
-    return <EmptyState icon="📦" title="No Listings" message="You haven't listed any products yet." actionLabel="Add Product" onAction={() => router.push("/products/create")} />;
+    return (
+      <EmptyState
+        icon="📦"
+        title="No Listings"
+        message="You haven't listed any products yet."
+        actionLabel="Add Product"
+        onAction={() => router.push("/products/create")}
+      />
+    );
   }
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: Colors.background }} contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 40 }}>
-      <Text style={{ fontSize: FontSize.sm, color: Colors.textSecondary, marginBottom: Spacing.lg }}>{myProducts.length} listing{myProducts.length !== 1 ? "s" : ""}</Text>
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerClassName="p-4 pb-10"
+    >
+      <Text className="mb-4 text-[13px] text-muted-foreground">
+        {myProducts.length} listing{myProducts.length !== 1 ? "s" : ""}
+      </Text>
 
-      <View style={{ gap: Spacing.md }}>
-        {myProducts.map(product => (
-          <View key={product.id} style={{ backgroundColor: Colors.surface, borderRadius: BorderRadius.lg, borderCurve: "continuous", overflow: "hidden", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
-            <Pressable onPress={() => router.push(`/products/${product.id}`)} style={{ padding: Spacing.lg }}>
-              <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: FontSize.lg, fontWeight: "700", color: Colors.text }}>{product.name}</Text>
-                  <Text style={{ fontSize: FontSize.md, color: Colors.primary, fontWeight: "600", marginTop: 4 }}>{formatPrice(product.price)} / {product.unit}</Text>
-                  <Text style={{ fontSize: FontSize.sm, color: Colors.textSecondary, marginTop: 4 }}>Qty: {product.quantity} · {product.location}</Text>
+      <View className="gap-3">
+        {myProducts.map((product) => (
+          <View
+            key={product.id}
+            className="overflow-hidden rounded-[14px] bg-card shadow-sm"
+          >
+            <Pressable
+              onPress={() => router.push(`/products/${product.id}`)}
+              className="p-4 active:bg-muted"
+            >
+              <View className="flex-row items-start justify-between">
+                <View className="flex-1">
+                  <Text className="text-[17px] font-bold text-foreground">
+                    {product.name}
+                  </Text>
+                  <Text className="mt-1 text-[15px] font-semibold text-primary">
+                    {formatPrice(product.price)} / {product.unit}
+                  </Text>
+                  <Text className="mt-1 text-[13px] text-muted-foreground">
+                    Qty: {product.quantity} · {product.location}
+                  </Text>
                 </View>
                 <AvailabilityBadge status={product.availability} size="sm" />
               </View>
             </Pressable>
 
             {/* Actions */}
-            <View style={{ flexDirection: "row", borderTopWidth: 1, borderTopColor: Colors.divider }}>
-              <Pressable onPress={() => router.push(`/farmer/edit-product/${product.id}`)} style={({ pressed }) => ({ flex: 1, paddingVertical: Spacing.md, alignItems: "center", backgroundColor: pressed ? Colors.borderLight : "transparent" })}>
-                <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: Colors.primary }}>✏️ Edit</Text>
+            <View className="flex-row border-t border-border">
+              <Pressable
+                onPress={() =>
+                  router.push(`/farmer/edit-product/${product.id}`)
+                }
+                className="flex-1 items-center py-3 active:bg-muted"
+              >
+                <Text className="text-[13px] font-semibold text-primary">
+                  ✏️ Edit
+                </Text>
               </Pressable>
               {product.availability !== "sold_out" && (
-                <Pressable onPress={() => handleSoldOut(product.id, product.name)} style={({ pressed }) => ({ flex: 1, paddingVertical: Spacing.md, alignItems: "center", backgroundColor: pressed ? Colors.borderLight : "transparent", borderLeftWidth: 1, borderLeftColor: Colors.divider })}>
-                  <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: Colors.accent }}>🚫 Sold Out</Text>
+                <Pressable
+                  onPress={() => handleSoldOut(product.id, product.name)}
+                  className="flex-1 items-center border-l border-border py-3 active:bg-muted"
+                >
+                  <Text className="text-[13px] font-semibold text-accent">
+                    🚫 Sold Out
+                  </Text>
                 </Pressable>
               )}
-              <Pressable onPress={() => handleDelete(product.id, product.name)} style={({ pressed }) => ({ flex: 1, paddingVertical: Spacing.md, alignItems: "center", backgroundColor: pressed ? Colors.dangerLight : "transparent", borderLeftWidth: 1, borderLeftColor: Colors.divider })}>
-                <Text style={{ fontSize: FontSize.sm, fontWeight: "600", color: Colors.danger }}>🗑 Delete</Text>
+              <Pressable
+                onPress={() => handleDelete(product.id, product.name)}
+                className="flex-1 items-center border-l border-border py-3 active:bg-destructive/10"
+              >
+                <Text className="text-[13px] font-semibold text-destructive">
+                  🗑 Delete
+                </Text>
               </Pressable>
             </View>
           </View>
         ))}
       </View>
 
-      <Pressable onPress={() => router.push("/products/create")} style={({ pressed }) => ({ marginTop: Spacing.xl, backgroundColor: pressed ? Colors.primaryDark : Colors.primary, borderRadius: BorderRadius.md, borderCurve: "continuous", paddingVertical: Spacing.lg, alignItems: "center" })}>
-        <Text style={{ fontSize: FontSize.md, fontWeight: "700", color: Colors.textInverse }}>➕ Add New Product</Text>
+      <Pressable
+        onPress={() => router.push("/products/create")}
+        className="mt-5 items-center rounded-[10px] bg-primary py-4 active:opacity-90"
+      >
+        <Text className="text-[15px] font-bold text-primary-foreground">
+          ➕ Add New Product
+        </Text>
       </Pressable>
     </ScrollView>
   );

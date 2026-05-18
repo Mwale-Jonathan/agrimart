@@ -1,17 +1,22 @@
 import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { Link } from "expo-router";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
 
 export default function NotFoundScreen() {
   return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: Colors.background, padding: Spacing.xxl }}>
-      <Text style={{ fontSize: 64, marginBottom: Spacing.lg }}>🌾</Text>
-      <Text style={{ fontSize: FontSize.xxl, fontWeight: "800", color: Colors.text }}>Page Not Found</Text>
-      <Text style={{ fontSize: FontSize.md, color: Colors.textSecondary, marginTop: Spacing.sm, textAlign: "center" }}>The page you're looking for doesn't exist.</Text>
+    <View className="flex-1 items-center justify-center bg-background p-6">
+      <Text className="mb-4 text-[64px]">🌾</Text>
+      <Text className="text-2xl font-extrabold text-foreground">
+        Page Not Found
+      </Text>
+      <Text className="mt-2 text-center text-[15px] text-muted-foreground">
+        The page you&apos;re looking for doesn&apos;t exist.
+      </Text>
       <Link href="/" asChild>
-        <Pressable style={{ marginTop: Spacing.xxl, backgroundColor: Colors.primary, paddingHorizontal: Spacing.xxl, paddingVertical: Spacing.md, borderRadius: BorderRadius.md, borderCurve: "continuous" }}>
-          <Text style={{ fontSize: FontSize.md, fontWeight: "600", color: Colors.textInverse }}>Go Home</Text>
+        <Pressable className="mt-6 rounded-[10px] bg-primary px-6 py-3 active:opacity-90">
+          <Text className="text-[15px] font-semibold text-primary-foreground">
+            Go Home
+          </Text>
         </Pressable>
       </Link>
     </View>

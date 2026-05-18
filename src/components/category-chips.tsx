@@ -1,7 +1,7 @@
 import React from "react";
-import { View, Text, ScrollView, Pressable } from "react-native";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
+import { Text, ScrollView, Pressable } from "react-native";
 import type { Category } from "@/src/types";
+import { cn } from "@/src/lib/utils";
 
 interface CategoryChipsProps {
   categories: Category[];
@@ -18,30 +18,20 @@ export function CategoryChips({
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{
-        paddingHorizontal: Spacing.lg,
-        gap: Spacing.sm,
-      }}
+      contentContainerClassName="gap-2 px-4"
     >
       <Pressable
         onPress={() => onSelect(null)}
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          paddingHorizontal: Spacing.lg,
-          paddingVertical: Spacing.sm,
-          borderRadius: BorderRadius.full,
-          backgroundColor: !selected ? Colors.primary : Colors.surface,
-          borderWidth: 1,
-          borderColor: !selected ? Colors.primary : Colors.border,
-        }}
+        className={cn(
+          "flex-row items-center rounded-full border px-4 py-2",
+          !selected ? "border-primary bg-primary" : "border-border bg-card"
+        )}
       >
         <Text
-          style={{
-            fontSize: FontSize.sm,
-            fontWeight: "600",
-            color: !selected ? Colors.textInverse : Colors.text,
-          }}
+          className={cn(
+            "text-[13px] font-semibold",
+            !selected ? "text-primary-foreground" : "text-foreground"
+          )}
         >
           All
         </Text>
@@ -52,25 +42,17 @@ export function CategoryChips({
           <Pressable
             key={cat.id}
             onPress={() => onSelect(isActive ? null : cat.id)}
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              paddingHorizontal: Spacing.lg,
-              paddingVertical: Spacing.sm,
-              borderRadius: BorderRadius.full,
-              backgroundColor: isActive ? Colors.primary : Colors.surface,
-              borderWidth: 1,
-              borderColor: isActive ? Colors.primary : Colors.border,
-              gap: 6,
-            }}
+            className={cn(
+              "flex-row items-center gap-1.5 rounded-full border px-4 py-2",
+              isActive ? "border-primary bg-primary" : "border-border bg-card"
+            )}
           >
-            <Text style={{ fontSize: 16 }}>{cat.icon}</Text>
+            <Text className="text-base">{cat.icon}</Text>
             <Text
-              style={{
-                fontSize: FontSize.sm,
-                fontWeight: "600",
-                color: isActive ? Colors.textInverse : Colors.text,
-              }}
+              className={cn(
+                "text-[13px] font-semibold",
+                isActive ? "text-primary-foreground" : "text-foreground"
+              )}
             >
               {cat.name}
             </Text>

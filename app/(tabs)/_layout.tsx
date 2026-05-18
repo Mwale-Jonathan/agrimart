@@ -6,8 +6,10 @@ import { Colors, FontSize } from "@/src/constants";
 
 function TabIcon({ icon, focused }: { icon: string; focused: boolean }) {
   return (
-    <View style={{ alignItems: "center", justifyContent: "center" }}>
-      <Text style={{ fontSize: 22, opacity: focused ? 1 : 0.6 }}>{icon}</Text>
+    <View className="items-center justify-center">
+      <Text className={focused ? "text-[22px] opacity-100" : "text-[22px] opacity-60"}>
+        {icon}
+      </Text>
     </View>
   );
 }

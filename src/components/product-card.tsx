@@ -2,9 +2,9 @@ import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { Image } from "expo-image";
 import { Link } from "expo-router";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
 import { formatPrice } from "@/src/lib/helpers";
 import type { Product } from "@/src/types";
+import { cn } from "@/src/lib/utils";
 
 interface ProductCardProps {
   product: Product;
@@ -12,72 +12,38 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, supplierName }: ProductCardProps) {
-  const statusColors: Record<string, { bg: string; text: string }> = {
-    available: { bg: Colors.primaryFaint, text: Colors.available },
-    limited: { bg: Colors.accentLight, text: Colors.limited },
-    sold_out: { bg: Colors.dangerLight, text: Colors.soldOut },
-    hidden: { bg: Colors.borderLight, text: Colors.hidden },
+  const statusClasses: Record<string, { bg: string; text: string }> = {
+    available: { bg: "bg-primary/10", text: "text-primary" },
+    limited: { bg: "bg-accent/15", text: "text-accent" },
+    sold_out: { bg: "bg-destructive/10", text: "text-destructive" },
+    hidden: { bg: "bg-muted", text: "text-muted-foreground" },
   };
 
-  const status = statusColors[product.availability] || statusColors.available;
+  const status = statusClasses[product.availability] || statusClasses.available;
 
   return (
     <Link href={`/products/${product.id}`} asChild>
       <Pressable
-        style={({ pressed }) => ({
-          backgroundColor: Colors.surface,
-          borderRadius: BorderRadius.lg,
-          borderCurve: "continuous",
-          overflow: "hidden",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
-          opacity: pressed ? 0.95 : 1,
-          flex: 1,
-        })}
+        className="flex-1 overflow-hidden rounded-[14px] bg-card shadow-sm active:opacity-95"
       >
         <Image
           source={{ uri: product.imageUrl }}
           style={{
             width: "100%",
             height: 140,
-            backgroundColor: Colors.borderLight,
           }}
           contentFit="cover"
         />
-        <View style={{ padding: Spacing.md }}>
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "flex-start",
-              gap: Spacing.xs,
-            }}
-          >
+        <View className="p-3">
+          <View className="flex-row items-start justify-between gap-1">
             <Text
-              style={{
-                fontSize: FontSize.md,
-                fontWeight: "600",
-                color: Colors.text,
-                flex: 1,
-              }}
+              className="flex-1 text-[15px] font-semibold text-foreground"
               numberOfLines={1}
             >
               {product.name}
             </Text>
-            <View
-              style={{
-                backgroundColor: status.bg,
-                paddingHorizontal: Spacing.sm,
-                paddingVertical: 2,
-                borderRadius: BorderRadius.full,
-              }}
-            >
-              <Text
-                style={{
-                  fontSize: FontSize.xs,
-                  fontWeight: "600",
-                  color: status.text,
-                }}
-              >
+            <View className={cn("rounded-full px-2 py-0.5", status.bg)}>
+              <Text className={cn("text-[11px] font-semibold", status.text)}>
                 {product.availability === "available"
                   ? "In Stock"
                   : product.availability === "limited"
@@ -87,22 +53,9 @@ export function ProductCard({ product, supplierName }: ProductCardProps) {
             </View>
           </View>
 
-          <Text
-            style={{
-              fontSize: FontSize.lg,
-              fontWeight: "700",
-              color: Colors.primary,
-              marginTop: Spacing.xs,
-            }}
-          >
+          <Text className="mt-1 text-[17px] font-bold text-primary">
             {formatPrice(product.price)}
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                fontWeight: "400",
-                color: Colors.textSecondary,
-              }}
-            >
+            <Text className="text-[13px] font-normal text-muted-foreground">
               {" "}
               / {product.unit}
             </Text>
@@ -110,32 +63,16 @@ export function ProductCard({ product, supplierName }: ProductCardProps) {
 
           {supplierName && (
             <Text
-              style={{
-                fontSize: FontSize.sm,
-                color: Colors.textSecondary,
-                marginTop: Spacing.xs,
-              }}
+              className="mt-1 text-[13px] text-muted-foreground"
               numberOfLines={1}
             >
               {supplierName}
             </Text>
           )}
 
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 4,
-              marginTop: Spacing.xs,
-            }}
-          >
-            <Text style={{ fontSize: FontSize.xs }}>📍</Text>
-            <Text
-              style={{
-                fontSize: FontSize.xs,
-                color: Colors.textTertiary,
-              }}
-            >
+          <View className="mt-1 flex-row items-center gap-1">
+            <Text className="text-[11px]">📍</Text>
+            <Text className="text-[11px] text-muted-foreground">
               {product.location}, {product.province}
             </Text>
           </View>

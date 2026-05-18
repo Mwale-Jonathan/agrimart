@@ -1,19 +1,25 @@
-import React from "react";
-import { View, Text, ScrollView, Pressable } from "react-native";
-import { useLocalSearchParams, router } from "expo-router";
-import { Image } from "expo-image";
-import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
-import { formatPrice, formatDate, getInitials } from "@/src/lib/helpers";
-import { CATEGORIES } from "@/src/data/mock-data";
 import { AvailabilityBadge } from "@/src/components/availability-badge";
 import { ContactButtons } from "@/src/components/contact-buttons";
 import { EmptyState } from "@/src/components/empty-state";
+import { AppContext } from "@/src/context/app-context";
+import { CATEGORIES } from "@/src/data/mock-data";
+import { formatDate, formatPrice, getInitials } from "@/src/lib/helpers";
+import { cn } from "@/src/lib/utils";
+import { Image } from "expo-image";
+import { router, useLocalSearchParams } from "expo-router";
+import React from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
 export default function ProductDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { getProductById, getUserById, products, allUsers, toggleSaved, isSaved } =
-    React.use(AppContext);
+  const {
+    getProductById,
+    getUserById,
+    products,
+    allUsers,
+    toggleSaved,
+    isSaved,
+  } = React.use(AppContext);
 
   const product = getProductById(id);
   if (!product) {
@@ -37,53 +43,32 @@ export default function ProductDetailScreen() {
     (p) =>
       p.name.toLowerCase() === product.name.toLowerCase() &&
       p.id !== product.id &&
-      p.availability !== "hidden"
+      p.availability !== "hidden",
   );
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: Colors.background }}
-      contentContainerStyle={{ paddingBottom: 40 }}
+      className="flex-1 bg-background"
+      contentContainerClassName="pb-10"
     >
       {/* Product Image */}
       <Image
         source={{ uri: product.imageUrl }}
-        style={{ width: "100%", height: 280, backgroundColor: Colors.borderLight }}
+        style={{ width: "100%", height: 280 }}
         contentFit="cover"
       />
 
       {/* Main Info */}
-      <View style={{ padding: Spacing.lg }}>
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-          }}
-        >
-          <View style={{ flex: 1 }}>
-            <Text
-              style={{
-                fontSize: FontSize.xxl,
-                fontWeight: "800",
-                color: Colors.text,
-              }}
-            >
+      <View className="p-4">
+        <View className="flex-row items-start justify-between">
+          <View className="flex-1">
+            <Text className="text-2xl font-extrabold text-foreground">
               {product.name}
             </Text>
             {category && (
-              <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 4,
-                  marginTop: Spacing.xs,
-                }}
-              >
-                <Text style={{ fontSize: 14 }}>{category.icon}</Text>
-                <Text
-                  style={{ fontSize: FontSize.sm, color: Colors.textSecondary }}
-                >
+              <View className="mt-1 flex-row items-center gap-1">
+                <Text className="text-sm">{category.icon}</Text>
+                <Text className="text-[13px] text-muted-foreground">
                   {category.name}
                 </Text>
               </View>
@@ -91,131 +76,55 @@ export default function ProductDetailScreen() {
           </View>
           <Pressable
             onPress={() => toggleSaved(product.id)}
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: 22,
-              backgroundColor: saved ? Colors.dangerLight : Colors.borderLight,
-              justifyContent: "center",
-              alignItems: "center",
-            }}
+            className={cn(
+              "size-11 items-center justify-center rounded-full",
+              saved ? "bg-destructive/10" : "bg-muted",
+            )}
           >
-            <Text style={{ fontSize: 20 }}>{saved ? "❤️" : "🤍"}</Text>
+            <Text className="text-xl">{saved ? "❤️" : "🤍"}</Text>
           </Pressable>
         </View>
 
         {/* Price */}
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "baseline",
-            gap: Spacing.sm,
-            marginTop: Spacing.lg,
-          }}
-        >
-          <Text
-            style={{
-              fontSize: FontSize.xxxl,
-              fontWeight: "800",
-              color: Colors.primary,
-            }}
-          >
+        <View className="mt-4 flex-row items-baseline gap-2">
+          <Text className="text-[32px] font-extrabold text-primary">
             {formatPrice(product.price)}
           </Text>
-          <Text
-            style={{
-              fontSize: FontSize.lg,
-              color: Colors.textSecondary,
-            }}
-          >
+          <Text className="text-[17px] text-muted-foreground">
             per {product.unit}
           </Text>
         </View>
 
         {/* Status & Quantity */}
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: Spacing.lg,
-            marginTop: Spacing.md,
-          }}
-        >
+        <View className="mt-3 flex-row items-center gap-4">
           <AvailabilityBadge status={product.availability} />
-          <Text
-            style={{
-              fontSize: FontSize.sm,
-              color: Colors.textSecondary,
-              fontVariant: ["tabular-nums"],
-            }}
-          >
+          <Text className="text-[13px] tabular-nums text-muted-foreground">
             Qty: {product.quantity.toLocaleString()} {product.unit}
             {product.quantity !== 1 ? "s" : ""}
           </Text>
         </View>
 
         {/* Description */}
-        <View
-          style={{
-            marginTop: Spacing.xl,
-            padding: Spacing.lg,
-            backgroundColor: Colors.surface,
-            borderRadius: BorderRadius.lg,
-            borderCurve: "continuous",
-          }}
-        >
-          <Text
-            style={{
-              fontSize: FontSize.md,
-              fontWeight: "600",
-              color: Colors.text,
-              marginBottom: Spacing.sm,
-            }}
-          >
+        <View className="mt-5 rounded-[14px] bg-card p-4">
+          <Text className="mb-2 text-[15px] font-semibold text-foreground">
             Description
           </Text>
           <Text
             selectable
-            style={{
-              fontSize: FontSize.md,
-              color: Colors.textSecondary,
-              lineHeight: 24,
-            }}
+            className="text-[15px] leading-6 text-muted-foreground"
           >
             {product.description}
           </Text>
         </View>
 
         {/* Location */}
-        <View
-          style={{
-            marginTop: Spacing.md,
-            flexDirection: "row",
-            alignItems: "center",
-            gap: Spacing.sm,
-            padding: Spacing.lg,
-            backgroundColor: Colors.surface,
-            borderRadius: BorderRadius.lg,
-            borderCurve: "continuous",
-          }}
-        >
-          <Text style={{ fontSize: 20 }}>📍</Text>
-          <View style={{ flex: 1 }}>
-            <Text
-              style={{
-                fontSize: FontSize.md,
-                fontWeight: "600",
-                color: Colors.text,
-              }}
-            >
+        <View className="mt-3 flex-row items-center gap-2 rounded-[14px] bg-card p-4">
+          <Text className="text-xl">📍</Text>
+          <View className="flex-1">
+            <Text className="text-[15px] font-semibold text-foreground">
               {product.location}
             </Text>
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                color: Colors.textSecondary,
-              }}
-            >
+            <Text className="text-[13px] text-muted-foreground">
               {product.province} Province
             </Text>
           </View>
@@ -225,143 +134,57 @@ export default function ProductDetailScreen() {
         {supplier && (
           <Pressable
             onPress={() => router.push(`/suppliers/${supplier.id}`)}
-            style={({ pressed }) => ({
-              marginTop: Spacing.md,
-              flexDirection: "row",
-              alignItems: "center",
-              gap: Spacing.md,
-              padding: Spacing.lg,
-              backgroundColor: pressed
-                ? Colors.borderLight
-                : Colors.surface,
-              borderRadius: BorderRadius.lg,
-              borderCurve: "continuous",
-            })}
+            className="mt-3 flex-row items-center gap-3 rounded-[14px] bg-card p-4 active:bg-muted"
           >
             <View
-              style={{
-                width: 48,
-                height: 48,
-                borderRadius: 24,
-                backgroundColor: supplier.avatarColor,
-                justifyContent: "center",
-                alignItems: "center",
-              }}
+              className="size-12 items-center justify-center rounded-full"
+              style={{ backgroundColor: supplier.avatarColor }}
             >
-              <Text
-                style={{
-                  fontSize: 18,
-                  fontWeight: "700",
-                  color: Colors.textInverse,
-                }}
-              >
+              <Text className="text-lg font-bold text-primary-foreground">
                 {getInitials(supplier.name)}
               </Text>
             </View>
-            <View style={{ flex: 1 }}>
-              <Text
-                style={{
-                  fontSize: FontSize.md,
-                  fontWeight: "700",
-                  color: Colors.text,
-                }}
-              >
+            <View className="flex-1">
+              <Text className="text-[15px] font-bold text-foreground">
                 {supplier.name}
               </Text>
-              <Text
-                style={{
-                  fontSize: FontSize.sm,
-                  color: Colors.textSecondary,
-                }}
-              >
-                {supplier.location} · Joined{" "}
-                {formatDate(supplier.joinedDate)}
+              <Text className="text-[13px] text-muted-foreground">
+                {supplier.location} · Joined {formatDate(supplier.joinedDate)}
               </Text>
             </View>
-            <Text style={{ color: Colors.primary, fontWeight: "600" }}>
-              View →
-            </Text>
+            <Text className="font-semibold text-primary">View →</Text>
           </Pressable>
         )}
 
         {/* Contact Buttons */}
         {supplier && (
-          <View style={{ marginTop: Spacing.lg }}>
-            <ContactButtons
-              phone={supplier.phone}
-              productName={product.name}
-            />
+          <View className="mt-4">
+            <ContactButtons phone={supplier.phone} productName={product.name} />
           </View>
         )}
 
         {/* Price Comparison */}
         {comparisons.length > 0 && (
-          <View style={{ marginTop: Spacing.xxl }}>
-            <Text
-              style={{
-                fontSize: FontSize.xl,
-                fontWeight: "700",
-                color: Colors.text,
-                marginBottom: Spacing.md,
-              }}
-            >
+          <View className="mt-6">
+            <Text className="mb-3 text-xl font-bold text-foreground">
               Price Comparison
             </Text>
-            <Text
-              style={{
-                fontSize: FontSize.sm,
-                color: Colors.textSecondary,
-                marginBottom: Spacing.md,
-              }}
-            >
+            <Text className="mb-3 text-[13px] text-muted-foreground">
               Other suppliers selling {product.name}
             </Text>
 
-            <View
-              style={{
-                backgroundColor: Colors.surface,
-                borderRadius: BorderRadius.lg,
-                borderCurve: "continuous",
-                overflow: "hidden",
-              }}
-            >
+            <View className="overflow-hidden rounded-[14px] bg-card">
               {/* Current product - highlighted */}
-              <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  padding: Spacing.md,
-                  backgroundColor: Colors.primaryFaint,
-                  borderLeftWidth: 4,
-                  borderLeftColor: Colors.primary,
-                }}
-              >
-                <View style={{ flex: 1 }}>
-                  <Text
-                    style={{
-                      fontSize: FontSize.sm,
-                      fontWeight: "600",
-                      color: Colors.text,
-                    }}
-                  >
+              <View className="flex-row items-center border-l-4 border-primary bg-primary/10 p-3">
+                <View className="flex-1">
+                  <Text className="text-[13px] font-semibold text-foreground">
                     {supplier?.name} ⭐
                   </Text>
-                  <Text
-                    style={{
-                      fontSize: FontSize.xs,
-                      color: Colors.textSecondary,
-                    }}
-                  >
+                  <Text className="text-[11px] text-muted-foreground">
                     {product.location}
                   </Text>
                 </View>
-                <Text
-                  style={{
-                    fontSize: FontSize.lg,
-                    fontWeight: "700",
-                    color: Colors.primary,
-                  }}
-                >
+                <Text className="text-[17px] font-bold text-primary">
                   {formatPrice(product.price)}
                 </Text>
               </View>
@@ -370,50 +193,31 @@ export default function ProductDetailScreen() {
                 .sort((a, b) => a.price - b.price)
                 .map((comp) => {
                   const compSupplier = allUsers.find(
-                    (u) => u.id === comp.supplierId
+                    (u) => u.id === comp.supplierId,
                   );
                   return (
                     <Pressable
                       key={comp.id}
                       onPress={() => router.push(`/products/${comp.id}`)}
-                      style={{
-                        flexDirection: "row",
-                        alignItems: "center",
-                        padding: Spacing.md,
-                        borderTopWidth: 1,
-                        borderTopColor: Colors.divider,
-                      }}
+                      className="flex-row items-center border-t border-border p-3 active:bg-muted"
                     >
-                      <View style={{ flex: 1 }}>
-                        <Text
-                          style={{
-                            fontSize: FontSize.sm,
-                            fontWeight: "600",
-                            color: Colors.text,
-                          }}
-                        >
+                      <View className="flex-1">
+                        <Text className="text-[13px] font-semibold text-foreground">
                           {compSupplier?.name}
                         </Text>
-                        <Text
-                          style={{
-                            fontSize: FontSize.xs,
-                            color: Colors.textSecondary,
-                          }}
-                        >
+                        <Text className="text-[11px] text-muted-foreground">
                           {comp.location}
                         </Text>
                       </View>
                       <Text
-                        style={{
-                          fontSize: FontSize.lg,
-                          fontWeight: "700",
-                          color:
-                            comp.price < product.price
-                              ? Colors.available
-                              : comp.price > product.price
-                              ? Colors.soldOut
-                              : Colors.text,
-                        }}
+                        className={cn(
+                          "text-[17px] font-bold",
+                          comp.price < product.price
+                            ? "text-primary"
+                            : comp.price > product.price
+                              ? "text-destructive"
+                              : "text-foreground",
+                        )}
                       >
                         {formatPrice(comp.price)}
                       </Text>
@@ -425,14 +229,7 @@ export default function ProductDetailScreen() {
         )}
 
         {/* Listed date */}
-        <Text
-          style={{
-            fontSize: FontSize.xs,
-            color: Colors.textTertiary,
-            textAlign: "center",
-            marginTop: Spacing.xxl,
-          }}
-        >
+        <Text className="mt-6 text-center text-[11px] text-muted-foreground">
           Listed on {formatDate(product.createdAt)}
         </Text>
       </View>

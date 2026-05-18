@@ -8,11 +8,12 @@ import {
 } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { AppContext } from "@/src/context/app-context";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
+import { Colors } from "@/src/constants";
 import { CATEGORIES } from "@/src/data/mock-data";
 import { ProductCard } from "@/src/components/product-card";
 import { CategoryChips } from "@/src/components/category-chips";
 import { EmptyState } from "@/src/components/empty-state";
+import { cn } from "@/src/lib/utils";
 
 type SortOption = "newest" | "price_low" | "price_high" | "name";
 
@@ -27,8 +28,11 @@ export default function ProductListScreen() {
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [showSort, setShowSort] = useState(false);
 
-  const getSupplierName = (supplierId: string) =>
-    allUsers.find((u) => u.id === supplierId)?.name || "Unknown";
+  const getSupplierName = React.useCallback(
+    (supplierId: string) =>
+      allUsers.find((u) => u.id === supplierId)?.name || "Unknown",
+    [allUsers]
+  );
 
   const filteredProducts = useMemo(() => {
     let result = products.filter((p) => p.availability !== "hidden");
@@ -67,7 +71,7 @@ export default function ProductListScreen() {
     }
 
     return result;
-  }, [products, selectedCategory, search, sortBy, allUsers]);
+  }, [products, selectedCategory, search, sortBy, getSupplierName]);
 
   const sortLabels: Record<SortOption, string> = {
     newest: "Newest First",
@@ -77,48 +81,21 @@ export default function ProductListScreen() {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.background }}>
+    <View className="flex-1 bg-background">
       {/* Search Bar */}
-      <View
-        style={{
-          paddingHorizontal: Spacing.lg,
-          paddingVertical: Spacing.md,
-        }}
-      >
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            backgroundColor: Colors.surface,
-            borderRadius: BorderRadius.md,
-            borderCurve: "continuous",
-            borderWidth: 1,
-            borderColor: Colors.border,
-            paddingHorizontal: Spacing.md,
-          }}
-        >
-          <Text style={{ fontSize: 16, marginRight: Spacing.sm }}>🔍</Text>
+      <View className="px-4 py-3">
+        <View className="flex-row items-center rounded-[10px] border border-border bg-card px-3">
+          <Text className="mr-2 text-base">🔍</Text>
           <TextInput
             value={search}
             onChangeText={setSearch}
             placeholder="Search products, suppliers, locations..."
             placeholderTextColor={Colors.textTertiary}
-            style={{
-              flex: 1,
-              paddingVertical: Spacing.md,
-              fontSize: FontSize.md,
-              color: Colors.text,
-            }}
+            className="flex-1 py-3 text-[15px] text-foreground"
           />
           {search.length > 0 && (
             <Pressable onPress={() => setSearch("")}>
-              <Text
-                style={{
-                  fontSize: 16,
-                  color: Colors.textTertiary,
-                  padding: 4,
-                }}
-              >
+              <Text className="p-1 text-base text-muted-foreground">
                 ✕
               </Text>
             </Pressable>
@@ -127,7 +104,7 @@ export default function ProductListScreen() {
       </View>
 
       {/* Category Chips */}
-      <View style={{ marginBottom: Spacing.sm }}>
+      <View className="mb-2">
         <CategoryChips
           categories={CATEGORIES}
           selected={selectedCategory}
@@ -136,54 +113,27 @@ export default function ProductListScreen() {
       </View>
 
       {/* Sort bar */}
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center",
-          paddingHorizontal: Spacing.lg,
-          paddingVertical: Spacing.sm,
-        }}
-      >
-        <Text
-          style={{
-            fontSize: FontSize.sm,
-            color: Colors.textSecondary,
-            fontVariant: ["tabular-nums"],
-          }}
-        >
+      <View className="flex-row items-center justify-between px-4 py-2">
+        <Text className="text-[13px] tabular-nums text-muted-foreground">
           {filteredProducts.length} product
           {filteredProducts.length !== 1 ? "s" : ""}
         </Text>
         <Pressable
           onPress={() => setShowSort(!showSort)}
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 4,
-          }}
+          className="flex-row items-center gap-1"
         >
-          <Text style={{ fontSize: FontSize.sm, color: Colors.primary, fontWeight: "600" }}>
+          <Text className="text-[13px] font-semibold text-primary">
             {sortLabels[sortBy]}
           </Text>
-          <Text style={{ fontSize: 12 }}>{showSort ? "▲" : "▼"}</Text>
+          <Text className="text-xs text-foreground">
+            {showSort ? "▲" : "▼"}
+          </Text>
         </Pressable>
       </View>
 
       {/* Sort dropdown */}
       {showSort && (
-        <View
-          style={{
-            marginHorizontal: Spacing.lg,
-            marginBottom: Spacing.sm,
-            backgroundColor: Colors.surface,
-            borderRadius: BorderRadius.md,
-            borderCurve: "continuous",
-            borderWidth: 1,
-            borderColor: Colors.border,
-            overflow: "hidden",
-          }}
-        >
+        <View className="mx-4 mb-2 overflow-hidden rounded-[10px] border border-border bg-card">
           {(Object.keys(sortLabels) as SortOption[]).map((option) => (
             <Pressable
               key={option}
@@ -191,25 +141,18 @@ export default function ProductListScreen() {
                 setSortBy(option);
                 setShowSort(false);
               }}
-              style={({ pressed }) => ({
-                paddingHorizontal: Spacing.lg,
-                paddingVertical: Spacing.md,
-                backgroundColor:
-                  sortBy === option
-                    ? Colors.primaryFaint
-                    : pressed
-                    ? Colors.borderLight
-                    : "transparent",
-                borderBottomWidth: 1,
-                borderBottomColor: Colors.divider,
-              })}
+              className={cn(
+                "border-b border-border px-4 py-3 active:bg-muted",
+                sortBy === option && "bg-primary/10"
+              )}
             >
               <Text
-                style={{
-                  fontSize: FontSize.md,
-                  fontWeight: sortBy === option ? "600" : "400",
-                  color: sortBy === option ? Colors.primary : Colors.text,
-                }}
+                className={cn(
+                  "text-[15px]",
+                  sortBy === option
+                    ? "font-semibold text-primary"
+                    : "font-normal text-foreground"
+                )}
               >
                 {sortLabels[option]}
               </Text>
@@ -223,17 +166,11 @@ export default function ProductListScreen() {
         data={filteredProducts}
         keyExtractor={(item) => item.id}
         numColumns={2}
-        columnWrapperStyle={{
-          paddingHorizontal: Spacing.lg,
-          gap: Spacing.md,
-        }}
-        contentContainerStyle={{
-          gap: Spacing.md,
-          paddingBottom: 32,
-        }}
+        columnWrapperClassName="gap-3 px-4"
+        contentContainerClassName="gap-3 pb-8"
         contentInsetAdjustmentBehavior="automatic"
         renderItem={({ item }) => (
-          <View style={{ flex: 1 }}>
+          <View className="flex-1">
             <ProductCard
               product={item}
               supplierName={getSupplierName(item.supplierId)}

@@ -1,6 +1,5 @@
 import React from "react";
 import { View, Text, Pressable, Linking, Alert } from "react-native";
-import { Colors, Spacing, FontSize, BorderRadius } from "@/src/constants";
 import { getCallUrl, getWhatsAppUrl } from "@/src/lib/helpers";
 
 interface ContactButtonsProps {
@@ -31,86 +30,40 @@ export function ContactButtons({
 
   if (compact) {
     return (
-      <View style={{ flexDirection: "row", gap: Spacing.sm }}>
+      <View className="flex-row gap-2">
         <Pressable
           onPress={handleCall}
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: 22,
-            backgroundColor: Colors.primaryFaint,
-            justifyContent: "center",
-            alignItems: "center",
-          }}
+          className="size-11 items-center justify-center rounded-full bg-primary/10"
         >
-          <Text style={{ fontSize: 20 }}>📞</Text>
+          <Text className="text-xl">📞</Text>
         </Pressable>
         <Pressable
           onPress={handleWhatsApp}
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: 22,
-            backgroundColor: "#DCFCE7",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
+          className="size-11 items-center justify-center rounded-full bg-primary/15"
         >
-          <Text style={{ fontSize: 20 }}>💬</Text>
+          <Text className="text-xl">💬</Text>
         </Pressable>
       </View>
     );
   }
 
   return (
-    <View style={{ flexDirection: "row", gap: Spacing.md }}>
+    <View className="flex-row gap-3">
       <Pressable
         onPress={handleCall}
-        style={({ pressed }) => ({
-          flex: 1,
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: Spacing.sm,
-          paddingVertical: Spacing.md,
-          borderRadius: BorderRadius.md,
-          borderCurve: "continuous",
-          backgroundColor: pressed ? Colors.primaryDark : Colors.primary,
-        })}
+        className="flex-1 flex-row items-center justify-center gap-2 rounded-[10px] bg-primary py-3 active:opacity-90"
       >
-        <Text style={{ fontSize: 18 }}>📞</Text>
-        <Text
-          style={{
-            fontSize: FontSize.md,
-            fontWeight: "600",
-            color: Colors.textInverse,
-          }}
-        >
+        <Text className="text-lg">📞</Text>
+        <Text className="text-[15px] font-semibold text-primary-foreground">
           Call
         </Text>
       </Pressable>
       <Pressable
         onPress={handleWhatsApp}
-        style={({ pressed }) => ({
-          flex: 1,
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: Spacing.sm,
-          paddingVertical: Spacing.md,
-          borderRadius: BorderRadius.md,
-          borderCurve: "continuous",
-          backgroundColor: pressed ? "#1B9D41" : "#25D366",
-        })}
+        className="flex-1 flex-row items-center justify-center gap-2 rounded-[10px] bg-primary py-3 active:opacity-90"
       >
-        <Text style={{ fontSize: 18 }}>💬</Text>
-        <Text
-          style={{
-            fontSize: FontSize.md,
-            fontWeight: "600",
-            color: Colors.textInverse,
-          }}
-        >
+        <Text className="text-lg">💬</Text>
+        <Text className="text-[15px] font-semibold text-primary-foreground">
           WhatsApp
         </Text>
       </Pressable>
