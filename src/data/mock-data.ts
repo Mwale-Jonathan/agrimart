@@ -1,4 +1,4 @@
-import type { User, Product, Category } from "@/src/types";
+import type { Category, Product, User } from "@/src/types";
 
 export const CATEGORIES: Category[] = [
   {
@@ -140,7 +140,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 200,
     description:
       "Premium grade white maize, freshly harvested from Chongwe district. Ideal for mealie meal production. Well dried and stored.",
-    imageUrl: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop",
     supplierId: "farmer-1",
     location: "Chongwe",
     province: "Lusaka",
@@ -158,7 +159,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 150,
     description:
       "High quality white maize from Lusaka West. Suitable for all milling purposes. Moisture content below 12%.",
-    imageUrl: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop",
     supplierId: "farmer-2",
     location: "Lusaka West",
     province: "Lusaka",
@@ -176,7 +178,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 80,
     description:
       "Quality maize from Kafue farmlands. Clean and well dried. Bulk orders welcome.",
-    imageUrl: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop",
     supplierId: "farmer-3",
     location: "Kafue",
     province: "Lusaka",
@@ -194,12 +197,13 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 50,
     description:
       "Locally grown paddy rice from Eastern Province. Polished and ready for cooking.",
-    imageUrl: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=300&fit=crop",
     supplierId: "farmer-4",
     location: "Chipata",
     province: "Eastern",
     latitude: -13.6333,
-    longitude: 32.6500,
+    longitude: 32.65,
     availability: "available",
     createdAt: "2025-05-02",
   },
@@ -212,7 +216,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 30,
     description:
       "Traditional red sorghum, perfect for munkoyo and porridge. From Ndola.",
-    imageUrl: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400&h=300&fit=crop",
     supplierId: "farmer-5",
     location: "Ndola",
     province: "Copperbelt",
@@ -231,7 +236,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 40,
     description:
       "Ripe, firm tomatoes perfect for cooking and salads. Harvested daily from our greenhouse.",
-    imageUrl: "https://images.unsplash.com/photo-1546470427-0d4db154ceb8?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1524593166156-312f362cada0?w=400&h=300&fit=crop",
     supplierId: "farmer-2",
     location: "Lusaka West",
     province: "Lusaka",
@@ -249,7 +255,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 500,
     description:
       "Fresh red onions, medium to large size. Excellent quality from Chongwe farms.",
-    imageUrl: "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400&h=300&fit=crop",
     supplierId: "farmer-1",
     location: "Chongwe",
     province: "Lusaka",
@@ -267,7 +274,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 100,
     description:
       "Large, fresh green cabbage heads. Perfect for salads, stews, and relish.",
-    imageUrl: "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=400&h=300&fit=crop",
     supplierId: "farmer-3",
     location: "Kafue",
     province: "Lusaka",
@@ -285,7 +293,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 200,
     description:
       "Fresh Chinese cabbage / rape. Popular leafy vegetable for nshima relish.",
-    imageUrl: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop",
     supplierId: "farmer-1",
     location: "Chongwe",
     province: "Lusaka",
@@ -304,7 +313,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 60,
     description:
       "Sweet, ripe bananas. Available in small and large bunches. From Kafue district.",
-    imageUrl: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&h=300&fit=crop",
     supplierId: "farmer-3",
     location: "Kafue",
     province: "Lusaka",
@@ -322,12 +332,13 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 25,
     description:
       "Sweet Valencia oranges. Perfect for juicing or eating fresh. Grown in Eastern Province.",
-    imageUrl: "https://images.unsplash.com/photo-1547514701-42782101795e?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1547514701-42782101795e?w=400&h=300&fit=crop",
     supplierId: "farmer-4",
     location: "Chipata",
     province: "Eastern",
     latitude: -13.6333,
-    longitude: 32.6500,
+    longitude: 32.65,
     availability: "available",
     createdAt: "2025-05-06",
   },
@@ -340,7 +351,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 0,
     description:
       "Season ended. Sweet Zambian mangoes will be available again November-February.",
-    imageUrl: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop",
     supplierId: "farmer-5",
     location: "Ndola",
     province: "Copperbelt",
@@ -359,7 +371,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 40,
     description:
       "Premium mixed beans. Well cleaned and sorted. Great source of protein.",
-    imageUrl: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400&h=300&fit=crop",
     supplierId: "farmer-1",
     location: "Chongwe",
     province: "Lusaka",
@@ -377,12 +390,13 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 300,
     description:
       "Raw groundnuts (unshelled). High oil content, perfect for peanut butter or cooking.",
-    imageUrl: "https://images.unsplash.com/photo-1567892320421-1c657571ea4a?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1549301014-15d797bdd0a2?w=400&h=300&fit=crop",
     supplierId: "farmer-4",
     location: "Chipata",
     province: "Eastern",
     latitude: -13.6333,
-    longitude: 32.6500,
+    longitude: 32.65,
     availability: "available",
     createdAt: "2025-05-05",
   },
@@ -395,7 +409,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 15,
     description:
       "Grade A soybeans for processing or animal feed. Limited stock remaining.",
-    imageUrl: "https://images.unsplash.com/photo-1599590085561-c93578faab39?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1564894809611-1742fc40ed80?w=400&h=300&fit=crop",
     supplierId: "farmer-2",
     location: "Lusaka West",
     province: "Lusaka",
@@ -414,7 +429,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 250,
     description:
       "Orange-fleshed sweet potatoes (OFSP). Rich in vitamin A. Perfect for boiling or roasting.",
-    imageUrl: "https://images.unsplash.com/photo-1596097635121-14b63a7a8c8b?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1673533537845-7f7498faf85f?w=400&h=300&fit=crop",
     supplierId: "farmer-3",
     location: "Kafue",
     province: "Lusaka",
@@ -432,7 +448,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 400,
     description:
       "Fresh cassava tubers. Can be boiled, fried, or dried for flour. Staple food crop.",
-    imageUrl: "https://images.unsplash.com/photo-1595855759920-86582396756a?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1595855759920-86582396756a?w=400&h=300&fit=crop",
     supplierId: "farmer-5",
     location: "Ndola",
     province: "Copperbelt",
@@ -450,7 +467,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 60,
     description:
       "Fresh Irish potatoes. Medium to large size. Perfect for chips, mashing, or stews.",
-    imageUrl: "https://images.unsplash.com/photo-1518977676601-b53f82ber0e7?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1675501344642-92d35d90fe51?w=400&h=300&fit=crop",
     supplierId: "farmer-1",
     location: "Chongwe",
     province: "Lusaka",
@@ -468,7 +486,8 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 30,
     description:
       "Vine-ripened tomatoes from Kafue. Firm and great for cooking. Lower price for bulk.",
-    imageUrl: "https://images.unsplash.com/photo-1546470427-0d4db154ceb8?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1524593166156-312f362cada0?w=400&h=300&fit=crop",
     supplierId: "farmer-3",
     location: "Kafue",
     province: "Lusaka",
@@ -486,12 +505,13 @@ export const DEMO_PRODUCTS: Product[] = [
     quantity: 200,
     description:
       "Large red onions from Chipata. Pungent and flavorful. Great for cooking.",
-    imageUrl: "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400&h=300&fit=crop",
+    imageUrl:
+      "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400&h=300&fit=crop",
     supplierId: "farmer-4",
     location: "Chipata",
     province: "Eastern",
     latitude: -13.6333,
-    longitude: 32.6500,
+    longitude: 32.65,
     availability: "available",
     createdAt: "2025-05-09",
   },

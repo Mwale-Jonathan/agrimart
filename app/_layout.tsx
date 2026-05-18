@@ -1,9 +1,9 @@
 import "../global.css";
 
-import React from "react";
+import { AppProvider } from "@/src/context/app-context";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { AppProvider } from "@/src/context/app-context";
+import React from "react";
 
 export default function RootLayout() {
   return (
