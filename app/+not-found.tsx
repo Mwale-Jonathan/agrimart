@@ -1,11 +1,17 @@
 import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { Link } from "expo-router";
+import { AppIcon } from "@/src/components/app-icon";
 
 export default function NotFoundScreen() {
   return (
     <View className="flex-1 items-center justify-center bg-muted p-6">
-      <Text className="mb-4 text-[64px]">🌾</Text>
+      <AppIcon
+        name="leaf-outline"
+        size={66}
+        color="#16A34A"
+        style={{ marginBottom: 16 }}
+      />
       <Text className="text-2xl font-extrabold text-foreground">
         Page Not Found
       </Text>

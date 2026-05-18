@@ -1,9 +1,16 @@
 import React from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
 import { Link, router } from "expo-router";
+import { AppIcon, type AppIconName } from "@/src/components/app-icon";
 import { AppContext } from "@/src/context/app-context";
 import { CATEGORIES } from "@/src/data/mock-data";
 import { ProductCard } from "@/src/components/product-card";
+
+type QuickLink = {
+  icon: AppIconName;
+  label: string;
+  href: "/price-compare" | "/saved" | "/predictions";
+};
 
 export default function HomeScreen() {
   const { currentUser, products, allUsers } = React.use(AppContext);
@@ -16,6 +23,20 @@ export default function HomeScreen() {
   const getSupplierName = (supplierId: string) =>
     allUsers.find((u) => u.id === supplierId)?.name || "Unknown";
 
+  const quickLinks: QuickLink[] = [
+    {
+      icon: "bar-chart-outline",
+      label: "Price Comparison",
+      href: "/price-compare",
+    },
+    { icon: "bookmark-outline", label: "Saved Products", href: "/saved" },
+    {
+      icon: "trending-up-outline",
+      label: "Price Predictions",
+      href: "/predictions",
+    },
+  ];
+
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
@@ -27,9 +48,12 @@ export default function HomeScreen() {
         <Text className="text-[13px] font-medium text-primary-foreground/80">
           Welcome back,
         </Text>
-        <Text className="mt-0.5 text-2xl font-extrabold text-primary-foreground">
-          {currentUser?.name || "User"} 👋
-        </Text>
+        <View className="mt-0.5 flex-row items-center gap-2">
+          <Text className="text-2xl font-extrabold text-primary-foreground">
+            {currentUser?.name || "User"}
+          </Text>
+          <AppIcon name="hand-left-outline" size={24} color="#FFFFFF" />
+        </View>
         <Text className="mt-2 text-[13px] leading-5 text-primary-foreground/75">
           {isFarmer
             ? "Manage your produce listings and connect with buyers across Zambia."
@@ -46,9 +70,12 @@ export default function HomeScreen() {
             }
             className="flex-1 items-center rounded-[10px] bg-primary-foreground/90 py-3 active:bg-primary-foreground"
           >
-            <Text className="mb-1 text-xl">
-              {isFarmer ? "➕" : "🛒"}
-            </Text>
+            <AppIcon
+              name={isFarmer ? "add-circle-outline" : "basket-outline"}
+              size={24}
+              color="#16A34A"
+              style={{ marginBottom: 4 }}
+            />
             <Text className="text-[13px] font-bold text-primary">
               {isFarmer ? "Add Product" : "Browse"}
             </Text>
@@ -57,17 +84,25 @@ export default function HomeScreen() {
             onPress={() => router.push("/(tabs)/(map)")}
             className="flex-1 items-center rounded-[10px] bg-primary-foreground/90 py-3 active:bg-primary-foreground"
           >
-            <Text className="mb-1 text-xl">📍</Text>
-            <Text className="text-[13px] font-bold text-primary">
-              Nearby
-            </Text>
+            <AppIcon
+              name="location-outline"
+              size={24}
+              color="#16A34A"
+              style={{ marginBottom: 4 }}
+            />
+            <Text className="text-[13px] font-bold text-primary">Nearby</Text>
           </Pressable>
           {isFarmer && (
             <Pressable
               onPress={() => router.push("/farmer/listings")}
               className="flex-1 items-center rounded-[10px] bg-primary-foreground/90 py-3 active:bg-primary-foreground"
             >
-              <Text className="mb-1 text-xl">📋</Text>
+              <AppIcon
+                name="list-outline"
+                size={24}
+                color="#16A34A"
+                style={{ marginBottom: 4 }}
+              />
               <Text className="text-[13px] font-bold text-primary">
                 Listings
               </Text>
@@ -97,9 +132,7 @@ export default function HomeScreen() {
               }
               className="w-[100px] items-center rounded-[14px] bg-card px-2 py-4 shadow-sm active:bg-primary/10"
             >
-              <Text className="mb-2 text-[32px]">
-                {cat.icon}
-              </Text>
+              <Text className="mb-2 text-[32px]">{cat.icon}</Text>
               <Text className="text-center text-[13px] font-semibold text-foreground">
                 {cat.name}
               </Text>
@@ -115,10 +148,11 @@ export default function HomeScreen() {
             Featured Products
           </Text>
           <Link href="/(tabs)/(products)" asChild>
-            <Pressable>
+            <Pressable className="flex-row items-center gap-1">
               <Text className="text-[13px] font-semibold text-primary">
-                View All →
+                View All
               </Text>
+              <AppIcon name="arrow-forward" size={14} color="#16A34A" />
             </Pressable>
           </Link>
         </View>
@@ -140,24 +174,14 @@ export default function HomeScreen() {
         <Text className="mb-3 text-xl font-bold text-foreground">
           Quick Links
         </Text>
-        {[
-          { icon: "📊", label: "Price Comparison", href: "/price-compare" as const },
-          { icon: "💾", label: "Saved Products", href: "/saved" as const },
-          { icon: "📈", label: "Price Predictions", href: "/predictions" as const },
-        ].map((link) => (
+        {quickLinks.map((link) => (
           <Link key={link.href} href={link.href} asChild>
-            <Pressable
-              className="mb-2 flex-row items-center gap-3 rounded-[10px] bg-card p-4 shadow-sm active:bg-primary/10"
-            >
-              <Text className="text-2xl">{link.icon}</Text>
-              <Text
-                className="flex-1 text-[15px] font-semibold text-foreground"
-              >
+            <Pressable className="mb-2 flex-row items-center gap-3 rounded-[10px] bg-card p-4 shadow-sm active:bg-primary/10">
+              <AppIcon name={link.icon} size={24} color="#16A34A" />
+              <Text className="flex-1 text-[15px] font-semibold text-foreground">
                 {link.label}
               </Text>
-              <Text className="text-base text-muted-foreground">
-                →
-              </Text>
+              <AppIcon name="arrow-forward" size={17} color="#6B7280" />
             </Pressable>
           </Link>
         ))}

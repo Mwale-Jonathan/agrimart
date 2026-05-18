@@ -2,6 +2,7 @@ import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { Image } from "expo-image";
 import { Link } from "expo-router";
+import { AppIcon } from "@/src/components/app-icon";
 import { formatPrice } from "@/src/lib/helpers";
 import type { Product } from "@/src/types";
 import { cn } from "@/src/lib/utils";
@@ -23,9 +24,7 @@ export function ProductCard({ product, supplierName }: ProductCardProps) {
 
   return (
     <Link href={`/products/${product.id}`} asChild>
-      <Pressable
-        className="flex-1 overflow-hidden rounded-[14px] bg-card shadow-sm active:opacity-95"
-      >
+      <Pressable className="flex-1 overflow-hidden rounded-[14px] bg-card shadow-sm active:opacity-95">
         <Image
           source={{ uri: product.imageUrl }}
           style={{
@@ -47,8 +46,8 @@ export function ProductCard({ product, supplierName }: ProductCardProps) {
                 {product.availability === "available"
                   ? "In Stock"
                   : product.availability === "limited"
-                  ? "Limited"
-                  : "Sold Out"}
+                    ? "Limited"
+                    : "Sold Out"}
               </Text>
             </View>
           </View>
@@ -71,7 +70,7 @@ export function ProductCard({ product, supplierName }: ProductCardProps) {
           )}
 
           <View className="mt-1 flex-row items-center gap-1">
-            <Text className="text-[11px]">📍</Text>
+            <AppIcon name="location-outline" size={12} color="#6B7280" />
             <Text className="text-[11px] text-muted-foreground">
               {product.location}, {product.province}
             </Text>

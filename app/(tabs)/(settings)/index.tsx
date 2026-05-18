@@ -1,3 +1,4 @@
+import { AppIcon, type AppIconName } from "@/src/components/app-icon";
 import { Colors } from "@/src/constants";
 import { AppContext } from "@/src/context/app-context";
 import { getInitials } from "@/src/lib/helpers";
@@ -5,6 +6,12 @@ import { cn } from "@/src/lib/utils";
 import { router } from "expo-router";
 import React from "react";
 import { Alert, Pressable, ScrollView, Text, View } from "react-native";
+
+type SettingsItem = {
+  icon: AppIconName;
+  label: string;
+  action: () => void;
+};
 
 export default function SettingsScreen() {
   const { currentUser, switchRole, logout } = React.use(AppContext);
@@ -42,6 +49,43 @@ export default function SettingsScreen() {
     );
   };
 
+  const accountItems: SettingsItem[] = [
+    { icon: "person-outline", label: "Edit Profile", action: () => {} },
+    {
+      icon: "lock-closed-outline",
+      label: "Change Password",
+      action: () => {},
+    },
+    {
+      icon: "location-outline",
+      label: "Manage Location",
+      action: () => {},
+    },
+    {
+      icon: "notifications-outline",
+      label: "Notifications",
+      action: () => {},
+    },
+  ];
+
+  const quickLinks: SettingsItem[] = [
+    {
+      icon: "bookmark-outline",
+      label: "Saved Products",
+      action: () => router.push("/saved"),
+    },
+    {
+      icon: "bar-chart-outline",
+      label: "Price Comparison",
+      action: () => router.push("/price-compare"),
+    },
+    {
+      icon: "trending-up-outline",
+      label: "Price Predictions",
+      action: () => router.push("/predictions"),
+    },
+  ];
+
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
@@ -67,7 +111,7 @@ export default function SettingsScreen() {
           {currentUser?.email}
         </Text>
         <View className="mt-2 flex-row items-center gap-2">
-          <Text className="text-sm">📍</Text>
+          <AppIcon name="location-outline" size={15} color="#6B7280" />
           <Text className="text-[13px] text-muted-foreground">
             {currentUser?.location}, {currentUser?.province}
           </Text>
@@ -78,14 +122,21 @@ export default function SettingsScreen() {
             isFarmer ? "bg-primary/10" : "bg-secondary",
           )}
         >
-          <Text
-            className={cn(
-              "text-[13px] font-bold",
-              isFarmer ? "text-primary" : "text-secondary-foreground",
-            )}
-          >
-            {isFarmer ? "🧑‍🌾 Farmer / Supplier" : "🛒 Buyer / Consumer"}
-          </Text>
+          <View className="flex-row items-center gap-1.5">
+            <AppIcon
+              name={isFarmer ? "storefront-outline" : "basket-outline"}
+              size={15}
+              color={isFarmer ? "#16A34A" : "#111827"}
+            />
+            <Text
+              className={cn(
+                "text-[13px] font-bold",
+                isFarmer ? "text-primary" : "text-secondary-foreground",
+              )}
+            >
+              {isFarmer ? "Farmer / Supplier" : "Buyer / Consumer"}
+            </Text>
+          </View>
         </View>
       </View>
 
@@ -98,7 +149,7 @@ export default function SettingsScreen() {
           onPress={handleRoleSwitch}
           className="mb-6 flex-row items-center gap-3 rounded-[10px] border border-accent bg-accent/15 p-4 active:opacity-90"
         >
-          <Text className="text-[28px]">🔄</Text>
+          <AppIcon name="sync-outline" size={30} color="#D97706" />
           <View className="flex-1">
             <Text className="text-[15px] font-bold text-foreground">
               Switch to {isFarmer ? "Buyer" : "Farmer"} Mode
@@ -107,7 +158,7 @@ export default function SettingsScreen() {
               Currently: {isFarmer ? "Farmer/Supplier" : "Buyer/Consumer"}
             </Text>
           </View>
-          <Text className="font-semibold text-accent">→</Text>
+          <AppIcon name="arrow-forward" size={17} color="#D97706" />
         </Pressable>
       </View>
 
@@ -117,26 +168,21 @@ export default function SettingsScreen() {
           Account
         </Text>
         {/* Added will-change-variable here as a preventive measure */}
-        <View className="will-change-variable mb-6 overflow-hidden rounded-[14px] bg-card border border-border">
-          {[
-            { icon: "👤", label: "Edit Profile", action: () => {} },
-            { icon: "🔒", label: "Change Password", action: () => {} },
-            { icon: "📍", label: "Manage Location", action: () => {} },
-            { icon: "🔔", label: "Notifications", action: () => {} },
-          ].map((item, i) => (
+        <View className="will-change-variable mb-6 overflow-hidden rounded-[14px] border border-border bg-card">
+          {accountItems.map((item, i) => (
             <Pressable
               key={item.label}
               onPress={item.action}
               className={cn(
                 "flex-row items-center gap-3 px-4 py-4 active:bg-muted",
-                i < 3 && "border-b border-border",
+                i < accountItems.length - 1 && "border-b border-border",
               )}
             >
-              <Text className="text-xl">{item.icon}</Text>
+              <AppIcon name={item.icon} size={22} color="#16A34A" />
               <Text className="flex-1 text-[15px] text-foreground">
                 {item.label}
               </Text>
-              <Text className="text-muted-foreground">→</Text>
+              <AppIcon name="arrow-forward" size={16} color="#6B7280" />
             </Pressable>
           ))}
         </View>
@@ -146,37 +192,21 @@ export default function SettingsScreen() {
           Quick Links
         </Text>
         {/* FIX: Added 'will-change-variable' utility here */}
-        <View className="will-change-variable mb-6 overflow-hidden rounded-[14px] bg-card border border-border">
-          {[
-            {
-              icon: "💾",
-              label: "Saved Products",
-              action: () => router.push("/saved"),
-            },
-            {
-              icon: "📊",
-              label: "Price Comparison",
-              action: () => router.push("/price-compare"),
-            },
-            {
-              icon: "📈",
-              label: "Price Predictions",
-              action: () => router.push("/predictions"),
-            },
-          ].map((item, i) => (
+        <View className="will-change-variable mb-6 overflow-hidden rounded-[14px] border border-border bg-card">
+          {quickLinks.map((item, i) => (
             <Pressable
               key={item.label}
               onPress={item.action}
               className={cn(
                 "flex-row items-center gap-3 px-4 py-4 active:bg-muted",
-                i < 2 && "border-b border-border",
+                i < quickLinks.length - 1 && "border-b border-border",
               )}
             >
-              <Text className="text-xl">{item.icon}</Text>
+              <AppIcon name={item.icon} size={22} color="#16A34A" />
               <Text className="flex-1 text-[15px] text-foreground">
                 {item.label}
               </Text>
-              <Text className="text-muted-foreground">→</Text>
+              <AppIcon name="arrow-forward" size={16} color="#6B7280" />
             </Pressable>
           ))}
         </View>
@@ -193,7 +223,7 @@ export default function SettingsScreen() {
 
         {/* App version */}
         <Text className="mt-6 text-center text-[11px] text-muted-foreground">
-          AgriMart v1.0.0 · Expo SDK 54
+          AgriMart v1.0.0 - Expo SDK 54
         </Text>
       </View>
     </ScrollView>

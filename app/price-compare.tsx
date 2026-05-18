@@ -1,3 +1,4 @@
+import { AppIcon } from "@/src/components/app-icon";
 import { AppContext } from "@/src/context/app-context";
 import { formatPrice } from "@/src/lib/helpers";
 import { cn } from "@/src/lib/utils";
@@ -37,7 +38,12 @@ export default function PriceCompareScreen() {
 
       {productGroups.length === 0 ? (
         <View className="items-center p-6">
-          <Text className="mb-3 text-[40px]">📊</Text>
+          <AppIcon
+            name="bar-chart-outline"
+            size={44}
+            color="#16A34A"
+            style={{ marginBottom: 12 }}
+          />
           <Text className="text-center text-[15px] text-muted-foreground">
             No products with multiple suppliers to compare yet.
           </Text>
@@ -58,7 +64,7 @@ export default function PriceCompareScreen() {
                     {sorted[0].name}
                   </Text>
                   <Text className="mt-1 text-[13px] text-muted-foreground">
-                    {sorted.length} suppliers · {formatPrice(min)} –{" "}
+                    {sorted.length} suppliers - {formatPrice(min)} to{" "}
                     {formatPrice(max)} per {sorted[0].unit}
                   </Text>
                 </View>
@@ -73,9 +79,14 @@ export default function PriceCompareScreen() {
                     )}
                   >
                     <View className="flex-1">
-                      <Text className="text-[15px] font-semibold text-foreground">
-                        {getName(p.supplierId)} {i === 0 ? "⭐" : ""}
-                      </Text>
+                      <View className="flex-row items-center gap-1">
+                        <Text className="text-[15px] font-semibold text-foreground">
+                          {getName(p.supplierId)}
+                        </Text>
+                        {i === 0 && (
+                          <AppIcon name="star" size={14} color="#F59E0B" />
+                        )}
+                      </View>
                       <Text className="text-[11px] text-muted-foreground">
                         {p.location}, {p.province}
                       </Text>

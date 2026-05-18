@@ -15,7 +15,7 @@ export default function SavedProductsScreen() {
   if (saved.length === 0)
     return (
       <EmptyState
-        icon="💾"
+        icon="bookmark-outline"
         title="No Saved Products"
         message="Products you bookmark will appear here. Tap the heart on any product to save it."
       />

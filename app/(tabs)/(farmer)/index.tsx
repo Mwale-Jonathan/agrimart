@@ -1,3 +1,4 @@
+import { AppIcon } from "@/src/components/app-icon";
 import { AvailabilityBadge } from "@/src/components/availability-badge";
 import { AppContext } from "@/src/context/app-context";
 import { formatPrice } from "@/src/lib/helpers";
@@ -52,7 +53,7 @@ export default function FarmerDashboard() {
           onPress={() => router.push("/products/create")}
           className="flex-row items-center gap-3 rounded-[10px] bg-primary p-4 active:opacity-90"
         >
-          <Text className="text-2xl">➕</Text>
+          <AppIcon name="add-circle-outline" size={28} color="#FFFFFF" />
           <View className="flex-1">
             <Text className="text-[17px] font-bold text-primary-foreground">
               Add New Product
@@ -67,7 +68,7 @@ export default function FarmerDashboard() {
           onPress={() => router.push("/farmer/listings")}
           className="flex-row items-center gap-3 rounded-[10px] border border-border bg-card p-4 active:bg-muted"
         >
-          <Text className="text-2xl">📋</Text>
+          <AppIcon name="list-outline" size={28} color="#16A34A" />
           <View className="flex-1">
             <Text className="text-[17px] font-semibold text-foreground">
               Manage Listings
@@ -76,7 +77,7 @@ export default function FarmerDashboard() {
               Edit, delete, or update stock
             </Text>
           </View>
-          <Text className="text-muted-foreground">→</Text>
+          <AppIcon name="arrow-forward" size={17} color="#6B7280" />
         </Pressable>
       </View>
 
@@ -88,7 +89,12 @@ export default function FarmerDashboard() {
 
         {myProducts.length === 0 ? (
           <View className="items-center rounded-[14px] bg-card p-6">
-            <Text className="mb-3 text-[40px]">🌱</Text>
+            <AppIcon
+              name="leaf-outline"
+              size={44}
+              color="#16A34A"
+              style={{ marginBottom: 12 }}
+            />
             <Text className="text-[15px] font-semibold text-foreground">
               No Listings Yet
             </Text>
@@ -109,7 +115,7 @@ export default function FarmerDashboard() {
                     {product.name}
                   </Text>
                   <Text className="mt-0.5 text-[13px] text-muted-foreground">
-                    {formatPrice(product.price)} / {product.unit} · Qty:{" "}
+                    {formatPrice(product.price)} / {product.unit} - Qty:{" "}
                     {product.quantity}
                   </Text>
                 </View>

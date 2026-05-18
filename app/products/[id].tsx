@@ -1,3 +1,4 @@
+import { AppIcon } from "@/src/components/app-icon";
 import { AvailabilityBadge } from "@/src/components/availability-badge";
 import { ContactButtons } from "@/src/components/contact-buttons";
 import { EmptyState } from "@/src/components/empty-state";
@@ -25,7 +26,7 @@ export default function ProductDetailScreen() {
   if (!product) {
     return (
       <EmptyState
-        icon="🔍"
+        icon="search-outline"
         title="Product Not Found"
         message="This product may have been removed."
         actionLabel="Go Back"
@@ -47,10 +48,7 @@ export default function ProductDetailScreen() {
   );
 
   return (
-    <ScrollView
-      className="flex-1 bg-muted"
-      contentContainerClassName="pb-10"
-    >
+    <ScrollView className="flex-1 bg-muted" contentContainerClassName="pb-10">
       {/* Product Image */}
       <Image
         source={{ uri: product.imageUrl }}
@@ -81,7 +79,11 @@ export default function ProductDetailScreen() {
               saved ? "bg-destructive/10" : "bg-muted",
             )}
           >
-            <Text className="text-xl">{saved ? "❤️" : "🤍"}</Text>
+            <AppIcon
+              name={saved ? "heart" : "heart-outline"}
+              size={23}
+              color={saved ? "#EF4444" : "#6B7280"}
+            />
           </Pressable>
         </View>
 
@@ -119,7 +121,7 @@ export default function ProductDetailScreen() {
 
         {/* Location */}
         <View className="mt-3 flex-row items-center gap-2 rounded-[14px] bg-card p-4">
-          <Text className="text-xl">📍</Text>
+          <AppIcon name="location-outline" size={24} color="#16A34A" />
           <View className="flex-1">
             <Text className="text-[15px] font-semibold text-foreground">
               {product.location}
@@ -149,10 +151,13 @@ export default function ProductDetailScreen() {
                 {supplier.name}
               </Text>
               <Text className="text-[13px] text-muted-foreground">
-                {supplier.location} · Joined {formatDate(supplier.joinedDate)}
+                {supplier.location} - Joined {formatDate(supplier.joinedDate)}
               </Text>
             </View>
-            <Text className="font-semibold text-primary">View →</Text>
+            <View className="flex-row items-center gap-1">
+              <Text className="font-semibold text-primary">View</Text>
+              <AppIcon name="arrow-forward" size={15} color="#16A34A" />
+            </View>
           </Pressable>
         )}
 
@@ -177,9 +182,12 @@ export default function ProductDetailScreen() {
               {/* Current product - highlighted */}
               <View className="flex-row items-center border-l-4 border-primary bg-primary/10 p-3">
                 <View className="flex-1">
-                  <Text className="text-[13px] font-semibold text-foreground">
-                    {supplier?.name} ⭐
-                  </Text>
+                  <View className="flex-row items-center gap-1">
+                    <Text className="text-[13px] font-semibold text-foreground">
+                      {supplier?.name}
+                    </Text>
+                    <AppIcon name="star" size={13} color="#F59E0B" />
+                  </View>
                   <Text className="text-[11px] text-muted-foreground">
                     {product.location}
                   </Text>

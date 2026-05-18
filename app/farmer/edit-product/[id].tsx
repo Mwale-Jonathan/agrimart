@@ -60,7 +60,7 @@ export default function EditProductScreen() {
   if (!product)
     return (
       <EmptyState
-        icon="🔍"
+        icon="search-outline"
         title="Not Found"
         message="Product not found."
         actionLabel="Go Back"

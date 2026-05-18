@@ -1,13 +1,30 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, Pressable, ScrollView, Alert } from "react-native";
+import {
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  ScrollView,
+  Alert,
+} from "react-native";
 import { router } from "expo-router";
+import { AppIcon } from "@/src/components/app-icon";
 import { AppContext } from "@/src/context/app-context";
 import { Colors } from "@/src/constants";
 import { CATEGORIES } from "@/src/data/mock-data";
 import type { ProductUnit, AvailabilityStatus } from "@/src/types";
 import { cn } from "@/src/lib/utils";
 
-const UNITS: ProductUnit[] = ["kg", "25kg bag", "50kg bag", "crate", "bunch", "tonne", "litre", "piece"];
+const UNITS: ProductUnit[] = [
+  "kg",
+  "25kg bag",
+  "50kg bag",
+  "crate",
+  "bunch",
+  "tonne",
+  "litre",
+  "piece",
+];
 
 export default function CreateProductScreen() {
   const { currentUser, addProduct } = React.use(AppContext);
@@ -21,7 +38,10 @@ export default function CreateProductScreen() {
 
   const handleSubmit = () => {
     if (!name.trim() || !categoryId || !price || !quantity) {
-      Alert.alert("Error", "Please fill in all required fields (name, category, price, quantity)");
+      Alert.alert(
+        "Error",
+        "Please fill in all required fields (name, category, price, quantity)",
+      );
       return;
     }
     addProduct({
@@ -31,7 +51,8 @@ export default function CreateProductScreen() {
       unit,
       quantity: parseInt(quantity, 10),
       description: description.trim(),
-      imageUrl: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400&h=300&fit=crop",
+      imageUrl:
+        "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400&h=300&fit=crop",
       supplierId: currentUser?.id || "",
       location: location.trim() || currentUser?.location || "Lusaka",
       province: currentUser?.province || "Lusaka",
@@ -39,7 +60,9 @@ export default function CreateProductScreen() {
       longitude: 28.3228 + (Math.random() - 0.5) * 0.5,
       availability: "available" as AvailabilityStatus,
     });
-    Alert.alert("Success", "Product listed successfully!", [{ text: "OK", onPress: () => router.back() }]);
+    Alert.alert("Success", "Product listed successfully!", [
+      { text: "OK", onPress: () => router.back() },
+    ]);
   };
 
   return (
@@ -50,7 +73,12 @@ export default function CreateProductScreen() {
     >
       {/* Image placeholder */}
       <Pressable className="mb-5 h-40 items-center justify-center rounded-[14px] border-2 border-dashed border-border bg-muted">
-        <Text className="mb-2 text-4xl">📷</Text>
+        <AppIcon
+          name="camera-outline"
+          size={42}
+          color="#6B7280"
+          style={{ marginBottom: 8 }}
+        />
         <Text className="text-[15px] font-semibold text-muted-foreground">
           Add Product Photo
         </Text>
@@ -76,7 +104,7 @@ export default function CreateProductScreen() {
         Category *
       </Text>
       <View className="mb-4 flex-row flex-wrap gap-2">
-        {CATEGORIES.map(cat => (
+        {CATEGORIES.map((cat) => (
           <Pressable
             key={cat.id}
             onPress={() => setCategoryId(cat.id)}
@@ -84,7 +112,7 @@ export default function CreateProductScreen() {
               "flex-row items-center gap-1.5 rounded-full border px-3 py-2",
               categoryId === cat.id
                 ? "border-primary bg-primary"
-                : "border-border bg-card"
+                : "border-border bg-card",
             )}
           >
             <Text className="text-sm">{cat.icon}</Text>
@@ -93,7 +121,7 @@ export default function CreateProductScreen() {
                 "text-[13px] font-semibold",
                 categoryId === cat.id
                   ? "text-primary-foreground"
-                  : "text-foreground"
+                  : "text-foreground",
               )}
             >
               {cat.name}
@@ -142,19 +170,19 @@ export default function CreateProductScreen() {
         className="mb-4"
         contentContainerClassName="gap-2"
       >
-        {UNITS.map(u => (
+        {UNITS.map((u) => (
           <Pressable
             key={u}
             onPress={() => setUnit(u)}
             className={cn(
               "rounded-full border px-4 py-2",
-              unit === u ? "border-primary bg-primary" : "border-border bg-card"
+              unit === u ? "border-primary bg-primary" : "border-border bg-card",
             )}
           >
             <Text
               className={cn(
                 "text-[13px] font-semibold",
-                unit === u ? "text-primary-foreground" : "text-foreground"
+                unit === u ? "text-primary-foreground" : "text-foreground",
               )}
             >
               {u}

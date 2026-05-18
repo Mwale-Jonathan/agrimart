@@ -1,3 +1,4 @@
+import { AppIcon } from "@/src/components/app-icon";
 import { AvailabilityBadge } from "@/src/components/availability-badge";
 import { EmptyState } from "@/src/components/empty-state";
 import { AppContext } from "@/src/context/app-context";
@@ -32,7 +33,7 @@ export default function FarmerListingsScreen() {
   if (myProducts.length === 0) {
     return (
       <EmptyState
-        icon="📦"
+        icon="cube-outline"
         title="No Listings"
         message="You haven't listed any products yet."
         actionLabel="Add Product"
@@ -69,7 +70,7 @@ export default function FarmerListingsScreen() {
                     {formatPrice(product.price)} / {product.unit}
                   </Text>
                   <Text className="mt-1 text-[13px] text-muted-foreground">
-                    Qty: {product.quantity} · {product.location}
+                    Qty: {product.quantity} - {product.location}
                   </Text>
                 </View>
                 <AvailabilityBadge status={product.availability} size="sm" />
@@ -82,28 +83,31 @@ export default function FarmerListingsScreen() {
                 onPress={() =>
                   router.push(`/farmer/edit-product/${product.id}`)
                 }
-                className="flex-1 items-center py-3 active:bg-muted"
+                className="flex-1 flex-row items-center justify-center gap-1 py-3 active:bg-muted"
               >
+                <AppIcon name="create-outline" size={15} color="#16A34A" />
                 <Text className="text-[13px] font-semibold text-primary">
-                  ✏️ Edit
+                  Edit
                 </Text>
               </Pressable>
               {product.availability !== "sold_out" && (
                 <Pressable
                   onPress={() => handleSoldOut(product.id, product.name)}
-                  className="flex-1 items-center border-l border-border py-3 active:bg-muted"
+                  className="flex-1 flex-row items-center justify-center gap-1 border-l border-border py-3 active:bg-muted"
                 >
+                  <AppIcon name="ban-outline" size={15} color="#D97706" />
                   <Text className="text-[13px] font-semibold text-accent">
-                    🚫 Sold Out
+                    Sold Out
                   </Text>
                 </Pressable>
               )}
               <Pressable
                 onPress={() => handleDelete(product.id, product.name)}
-                className="flex-1 items-center border-l border-border py-3 active:bg-destructive/10"
+                className="flex-1 flex-row items-center justify-center gap-1 border-l border-border py-3 active:bg-destructive/10"
               >
+                <AppIcon name="trash-outline" size={15} color="#EF4444" />
                 <Text className="text-[13px] font-semibold text-destructive">
-                  🗑 Delete
+                  Delete
                 </Text>
               </Pressable>
             </View>
@@ -113,10 +117,11 @@ export default function FarmerListingsScreen() {
 
       <Pressable
         onPress={() => router.push("/products/create")}
-        className="mt-5 items-center rounded-[10px] bg-primary py-4 active:opacity-90"
+        className="mt-5 flex-row items-center justify-center gap-2 rounded-[10px] bg-primary py-4 active:opacity-90"
       >
+        <AppIcon name="add-circle-outline" size={18} color="#FFFFFF" />
         <Text className="text-[15px] font-bold text-primary-foreground">
-          ➕ Add New Product
+          Add New Product
         </Text>
       </Pressable>
     </ScrollView>

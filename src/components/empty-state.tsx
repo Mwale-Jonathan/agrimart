@@ -1,8 +1,9 @@
 import React from "react";
 import { View, Text, Pressable } from "react-native";
+import { AppIcon, type AppIconName } from "@/src/components/app-icon";
 
 interface EmptyStateProps {
-  icon: string;
+  icon: AppIconName;
   title: string;
   message: string;
   actionLabel?: string;
@@ -18,7 +19,9 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <View className="flex-1 items-center justify-center px-8 py-[60px]">
-      <Text className="mb-4 text-5xl">{icon}</Text>
+      <View className="mb-4">
+        <AppIcon name={icon} size={52} color="#16A34A" />
+      </View>
       <Text className="mb-2 text-center text-xl font-bold text-foreground">
         {title}
       </Text>
@@ -42,10 +45,10 @@ export function EmptyState({
 export function LoadingState({ message = "Loading..." }: { message?: string }) {
   return (
     <View className="flex-1 items-center justify-center py-[60px]">
-      <Text className="mb-3 text-[32px]">⏳</Text>
-      <Text className="text-[15px] text-muted-foreground">
-        {message}
-      </Text>
+      <View className="mb-3">
+        <AppIcon name="hourglass-outline" size={32} color="#6B7280" />
+      </View>
+      <Text className="text-[15px] text-muted-foreground">{message}</Text>
     </View>
   );
 }
@@ -59,7 +62,7 @@ export function ErrorState({
 }) {
   return (
     <EmptyState
-      icon="⚠️"
+      icon="warning-outline"
       title="Error"
       message={message}
       actionLabel={onRetry ? "Retry" : undefined}

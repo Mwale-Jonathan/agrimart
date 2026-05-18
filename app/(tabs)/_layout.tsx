@@ -1,19 +1,25 @@
+import { AppIcon, type AppIconName } from "@/src/components/app-icon";
 import { AppContext } from "@/src/context/app-context";
 import { cn } from "@/src/lib/utils";
 import { Tabs } from "expo-router";
 import React from "react";
 import { Text, View } from "react-native";
 
-function TabIcon({ icon, focused }: { icon: string; focused: boolean }) {
+function TabIcon({
+  name,
+  focused,
+}: {
+  name: AppIconName;
+  focused: boolean;
+}) {
   return (
     <View className="items-center justify-center">
-      <Text
-        className={
-          focused ? "text-[22px] opacity-100" : "text-[22px] opacity-60"
-        }
-      >
-        {icon}
-      </Text>
+      <AppIcon
+        name={name}
+        size={23}
+        color={focused ? "#16A34A" : "#6B7280"}
+        style={{ opacity: focused ? 1 : 0.68 }}
+      />
     </View>
   );
 }
@@ -31,8 +37,8 @@ export default function TabLayout() {
         tabBarLabel: ({ focused, children }) => (
           <Text
             className={cn(
-              "text-xs font-semibold pb-1",
-              focused ? "text-primary" : "text-muted-foreground", // Replaces active/inactive tint colors
+              "pb-1 text-xs font-semibold",
+              focused ? "text-primary" : "text-muted-foreground",
             )}
           >
             {children}
@@ -41,7 +47,7 @@ export default function TabLayout() {
 
         // 2. Style the TabBar background & borders using NativeWind instead of tabBarStyle
         tabBarBackground: () => (
-          <View className="absolute inset-0 bg-card border-t border-border" />
+          <View className="absolute inset-0 border-t border-border bg-card" />
         ),
 
         // 3. Optional layout adjustment: hides default background/borders so your custom background renders perfectly
@@ -55,14 +61,18 @@ export default function TabLayout() {
         name="(home)"
         options={{
           title: "Home",
-          tabBarIcon: ({ focused }) => <TabIcon icon="🏠" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name="home-outline" focused={focused} />
+          ),
         }}
       />
       <Tabs.Screen
         name="(products)"
         options={{
           title: "Products",
-          tabBarIcon: ({ focused }) => <TabIcon icon="🛒" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name="basket-outline" focused={focused} />
+          ),
           href: isFarmer ? null : "/(tabs)/(products)",
         }}
       />
@@ -70,7 +80,9 @@ export default function TabLayout() {
         name="(farmer)"
         options={{
           title: "My Farm",
-          tabBarIcon: ({ focused }) => <TabIcon icon="🧑‍🌾" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name="storefront-outline" focused={focused} />
+          ),
           href: isFarmer ? "/(tabs)/(farmer)" : null,
         }}
       />
@@ -78,14 +90,18 @@ export default function TabLayout() {
         name="(map)"
         options={{
           title: "Nearby",
-          tabBarIcon: ({ focused }) => <TabIcon icon="📍" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name="location-outline" focused={focused} />
+          ),
         }}
       />
       <Tabs.Screen
         name="(settings)"
         options={{
           title: "Settings",
-          tabBarIcon: ({ focused }) => <TabIcon icon="⚙️" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name="settings-outline" focused={focused} />
+          ),
         }}
       />
     </Tabs>

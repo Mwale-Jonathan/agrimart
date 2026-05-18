@@ -1,15 +1,17 @@
+import { AppIcon } from "@/src/components/app-icon";
+import { AppLogoIcon } from "@/src/components/logo-icon";
+import { Colors } from "@/src/constants";
+import { AppContext } from "@/src/context/app-context";
+import { Link, router } from "expo-router";
 import React, { useState } from "react";
 import {
-  View,
-  Text,
-  TextInput,
+  Alert,
   Pressable,
   ScrollView,
-  Alert,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
-import { Link, router } from "expo-router";
-import { AppContext } from "@/src/context/app-context";
-import { Colors } from "@/src/constants";
 
 export default function LoginScreen() {
   const { login, loginAs } = React.use(AppContext);
@@ -43,8 +45,8 @@ export default function LoginScreen() {
       <View className="flex-1 justify-center px-6 py-[60px]">
         {/* Logo */}
         <View className="mb-10 items-center">
-          <View className="mb-4 size-[72px] items-center justify-center rounded-[20px] bg-primary">
-            <Text className="text-4xl">🌱</Text>
+          <View className="mb-4 size-[72px] items-center justify-center rounded-[20px]">
+            <AppLogoIcon size={72} />
           </View>
           <Text className="text-[32px] font-extrabold text-foreground">
             AgriMart
@@ -95,14 +97,10 @@ export default function LoginScreen() {
           </Pressable>
 
           <Link href="/(auth)/register" asChild>
-            <Pressable
-              className="items-center py-3"
-            >
+            <Pressable className="items-center py-3">
               <Text className="text-[15px] text-muted-foreground">
                 Don&apos;t have an account?{" "}
-                <Text className="font-semibold text-primary">
-                  Register
-                </Text>
+                <Text className="font-semibold text-primary">Register</Text>
               </Text>
             </Pressable>
           </Link>
@@ -119,36 +117,42 @@ export default function LoginScreen() {
               onPress={() => handleDemoLogin("farmer-1")}
               className="flex-row items-center gap-3 rounded-[10px] border border-border bg-card px-4 py-3 active:bg-primary/10"
             >
-              <Text className="text-2xl">🧑‍🌾</Text>
+              <AppIcon name="storefront-outline" size={28} color="#16A34A" />
               <View className="flex-1">
                 <Text className="text-[15px] font-semibold text-foreground">
                   Login as Farmer
                 </Text>
                 <Text className="text-[13px] text-muted-foreground">
-                  Mwansa Chanda — Chongwe
+                  Mwansa Chanda - Chongwe
                 </Text>
               </View>
-              <Text className="text-[11px] font-semibold text-primary">
-                LOGIN →
-              </Text>
+              <View className="flex-row items-center gap-1">
+                <Text className="text-[11px] font-semibold text-primary">
+                  LOGIN
+                </Text>
+                <AppIcon name="arrow-forward" size={12} color="#16A34A" />
+              </View>
             </Pressable>
 
             <Pressable
               onPress={() => handleDemoLogin("consumer-1")}
               className="flex-row items-center gap-3 rounded-[10px] border border-border bg-card px-4 py-3 active:bg-primary/10"
             >
-              <Text className="text-2xl">🛒</Text>
+              <AppIcon name="basket-outline" size={28} color="#16A34A" />
               <View className="flex-1">
                 <Text className="text-[15px] font-semibold text-foreground">
                   Login as Buyer
                 </Text>
                 <Text className="text-[13px] text-muted-foreground">
-                  Joseph Phiri — Lusaka CBD
+                  Joseph Phiri - Lusaka CBD
                 </Text>
               </View>
-              <Text className="text-[11px] font-semibold text-primary">
-                LOGIN →
-              </Text>
+              <View className="flex-row items-center gap-1">
+                <Text className="text-[11px] font-semibold text-primary">
+                  LOGIN
+                </Text>
+                <AppIcon name="arrow-forward" size={12} color="#16A34A" />
+              </View>
             </Pressable>
           </View>
         </View>

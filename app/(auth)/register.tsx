@@ -8,6 +8,7 @@ import {
   Alert,
 } from "react-native";
 import { Link, router } from "expo-router";
+import { AppIcon } from "@/src/components/app-icon";
 import { AppContext } from "@/src/context/app-context";
 import { Colors } from "@/src/constants";
 import type { UserRole } from "@/src/types";
@@ -69,16 +70,19 @@ export default function RegisterScreen() {
                   "flex-1 items-center rounded-[10px] border-2 py-4",
                   role === r
                     ? "border-primary bg-primary/10"
-                    : "border-border bg-card"
+                    : "border-border bg-card",
                 )}
               >
-                <Text className="mb-2 text-[32px]">
-                  {r === "farmer" ? "🧑‍🌾" : "🛒"}
-                </Text>
+                <AppIcon
+                  name={r === "farmer" ? "storefront-outline" : "basket-outline"}
+                  size={34}
+                  color={role === r ? "#16A34A" : "#111827"}
+                  style={{ marginBottom: 8 }}
+                />
                 <Text
                   className={cn(
                     "text-[15px] font-semibold",
-                    role === r ? "text-primary" : "text-foreground"
+                    role === r ? "text-primary" : "text-foreground",
                   )}
                 >
                   {r === "farmer" ? "Farmer / Supplier" : "Buyer / Consumer"}
@@ -157,14 +161,10 @@ export default function RegisterScreen() {
           </Pressable>
 
           <Link href="/(auth)/login" asChild>
-            <Pressable
-              className="items-center py-3"
-            >
+            <Pressable className="items-center py-3">
               <Text className="text-[15px] text-muted-foreground">
                 Already have an account?{" "}
-                <Text className="font-semibold text-primary">
-                  Log In
-                </Text>
+                <Text className="font-semibold text-primary">Log In</Text>
               </Text>
             </Pressable>
           </Link>

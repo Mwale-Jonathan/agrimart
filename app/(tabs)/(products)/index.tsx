@@ -1,19 +1,14 @@
-import React, { useState, useMemo } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  FlatList,
-  Pressable,
-} from "react-native";
-import { useLocalSearchParams } from "expo-router";
-import { AppContext } from "@/src/context/app-context";
-import { Colors } from "@/src/constants";
-import { CATEGORIES } from "@/src/data/mock-data";
-import { ProductCard } from "@/src/components/product-card";
+import { AppIcon } from "@/src/components/app-icon";
 import { CategoryChips } from "@/src/components/category-chips";
 import { EmptyState } from "@/src/components/empty-state";
+import { ProductCard } from "@/src/components/product-card";
+import { Colors } from "@/src/constants";
+import { AppContext } from "@/src/context/app-context";
+import { CATEGORIES } from "@/src/data/mock-data";
 import { cn } from "@/src/lib/utils";
+import { useLocalSearchParams } from "expo-router";
+import React, { useMemo, useState } from "react";
+import { FlatList, Pressable, Text, TextInput, View } from "react-native";
 
 type SortOption = "newest" | "price_low" | "price_high" | "name";
 
@@ -23,7 +18,7 @@ export default function ProductListScreen() {
 
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(
-    params.category || null
+    params.category || null,
   );
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [showSort, setShowSort] = useState(false);
@@ -31,7 +26,7 @@ export default function ProductListScreen() {
   const getSupplierName = React.useCallback(
     (supplierId: string) =>
       allUsers.find((u) => u.id === supplierId)?.name || "Unknown",
-    [allUsers]
+    [allUsers],
   );
 
   const filteredProducts = useMemo(() => {
@@ -48,7 +43,7 @@ export default function ProductListScreen() {
           p.name.toLowerCase().includes(q) ||
           p.location.toLowerCase().includes(q) ||
           p.categoryId.toLowerCase().includes(q) ||
-          getSupplierName(p.supplierId).toLowerCase().includes(q)
+          getSupplierName(p.supplierId).toLowerCase().includes(q),
       );
     }
 
@@ -66,7 +61,7 @@ export default function ProductListScreen() {
       default:
         result.sort(
           (a, b) =>
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
         );
     }
 
@@ -75,8 +70,8 @@ export default function ProductListScreen() {
 
   const sortLabels: Record<SortOption, string> = {
     newest: "Newest First",
-    price_low: "Price: Low → High",
-    price_high: "Price: High → Low",
+    price_low: "Price: Low to High",
+    price_high: "Price: High to Low",
     name: "Name A-Z",
   };
 
@@ -85,19 +80,17 @@ export default function ProductListScreen() {
       {/* Search Bar */}
       <View className="px-4 py-3">
         <View className="flex-row items-center rounded-[10px] border border-border bg-card px-3">
-          <Text className="mr-2 text-base">🔍</Text>
+          <AppIcon name="search-outline" size={18} color="#6B7280" />
           <TextInput
             value={search}
             onChangeText={setSearch}
             placeholder="Search products, suppliers, locations..."
             placeholderTextColor={Colors.textTertiary}
-            className="flex-1 py-3 text-[15px] text-foreground"
+            className="ml-2 flex-1 py-3 text-[15px] text-foreground"
           />
           {search.length > 0 && (
-            <Pressable onPress={() => setSearch("")}>
-              <Text className="p-1 text-base text-muted-foreground">
-                ✕
-              </Text>
+            <Pressable onPress={() => setSearch("")} className="p-1">
+              <AppIcon name="close-outline" size={19} color="#6B7280" />
             </Pressable>
           )}
         </View>
@@ -125,9 +118,11 @@ export default function ProductListScreen() {
           <Text className="text-[13px] font-semibold text-primary">
             {sortLabels[sortBy]}
           </Text>
-          <Text className="text-xs text-foreground">
-            {showSort ? "▲" : "▼"}
-          </Text>
+          <AppIcon
+            name={showSort ? "chevron-up-outline" : "chevron-down-outline"}
+            size={14}
+            color="#111827"
+          />
         </Pressable>
       </View>
 
@@ -143,7 +138,7 @@ export default function ProductListScreen() {
               }}
               className={cn(
                 "border-b border-border px-4 py-3 active:bg-muted",
-                sortBy === option && "bg-primary/10"
+                sortBy === option && "bg-primary/10",
               )}
             >
               <Text
@@ -151,7 +146,7 @@ export default function ProductListScreen() {
                   "text-[15px]",
                   sortBy === option
                     ? "font-semibold text-primary"
-                    : "font-normal text-foreground"
+                    : "font-normal text-foreground",
                 )}
               >
                 {sortLabels[option]}
@@ -170,7 +165,7 @@ export default function ProductListScreen() {
         contentContainerClassName="gap-3 pb-8"
         contentInsetAdjustmentBehavior="automatic"
         renderItem={({ item }) => (
-          <View className="flex-1">
+          <View className="w-50">
             <ProductCard
               product={item}
               supplierName={getSupplierName(item.supplierId)}
@@ -179,7 +174,7 @@ export default function ProductListScreen() {
         )}
         ListEmptyComponent={
           <EmptyState
-            icon="🔍"
+            icon="search-outline"
             title="No Products Found"
             message={
               search
